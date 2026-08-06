@@ -1,46 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { SOURCES } from '../data/copy.js';
 import { Lock } from '../components/Icons.jsx';
-import { useIsNarrow, useIsPhone } from '../lib/useMedia.js';
-
-const page = { maxWidth: 1200, margin: '0 auto', padding: '0 clamp(20px,5vw,72px)' };
-
-const filledLink = {
-  border: 'none',
-  background: 'var(--color-accent)',
-  color: 'var(--color-neutral-100)',
-  borderRadius: 999,
-  padding: '14px 26px',
-  fontSize: 15,
-  fontWeight: 700,
-  fontFamily: 'inherit',
-  textDecoration: 'none',
-  cursor: 'pointer',
-  display: 'inline-block',
-};
-
-const outlineLink = {
-  border: '1.5px solid var(--color-neutral-400)',
-  background: 'transparent',
-  color: 'var(--color-neutral-800)',
-  borderRadius: 999,
-  padding: '14px 24px',
-  fontSize: 15,
-  fontWeight: 600,
-  fontFamily: 'inherit',
-  textDecoration: 'none',
-  cursor: 'pointer',
-  display: 'inline-block',
-};
-
-const sectionKicker = {
-  fontSize: 13,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
-  fontWeight: 600,
-  color: 'var(--color-accent-700)',
-  marginBottom: 18,
-};
+import { useIsPhone } from '../lib/useMedia.js';
+import { SiteFooter, SiteNav } from './SiteChrome.jsx';
+import { filledLink, outlineLink, page, sectionKicker } from './webUi.js';
 
 const STAT_STYLES = [
   { size: 240, pad: 28, bg: 'var(--color-accent-100)', fg: 'var(--color-accent-700)', big: 'clamp(34px,3.4vw,48px)', shift: 0 },
@@ -274,12 +237,11 @@ function WeekCard({ week, t, open, onToggle, unlocked, onStart }) {
   );
 }
 
-export default function Landing({ t, lang, setLang, program, isPro, onEnterApp, appSlot }) {
+export default function Landing({ t, lang, setLang, program, isPro, onEnterApp, navigate, appSlot }) {
   const [openW, setOpenW] = useState(1);
   const [q, setQ] = useState(0);
   const [signed, setSigned] = useState(false);
   const timer = useRef(null);
-  const narrow = useIsNarrow();
   const phone = useIsPhone();
 
   useEffect(() => {
@@ -301,52 +263,14 @@ export default function Landing({ t, lang, setLang, program, isPro, onEnterApp, 
   return (
     <div>
       <div style={page}>
-        <nav style={{ display: 'flex', alignItems: 'center', gap: 'clamp(16px,3vw,32px)', padding: '22px 0', flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 400, fontSize: 23, marginRight: 'auto' }}>
-            tinywell
-          </span>
-          {!narrow && (
-            <>
-              <a href="#program" style={{ fontSize: 14.5, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap', color: 'var(--color-accent-700)' }}>
-                {t.nav.programme}
-              </a>
-              <a href="#science" style={{ fontSize: 14.5, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap', color: 'var(--color-accent-700)' }}>
-                {t.nav.science}
-              </a>
-              <a href="#join" style={{ fontSize: 14.5, fontWeight: 600, textDecoration: 'none', whiteSpace: 'nowrap', color: 'var(--color-accent-700)' }}>
-                {t.nav.pricing}
-              </a>
-            </>
-          )}
-          <div style={{ display: 'flex', gap: 4 }}>
-            {['en', 'fr'].map((l) => (
-              <button
-                key={l}
-                type="button"
-                onClick={() => setLang(l)}
-                aria-pressed={lang === l}
-                style={{
-                  border: 'none',
-                  background: lang === l ? 'var(--color-neutral-200)' : 'transparent',
-                  color: lang === l ? 'var(--color-neutral-800)' : 'var(--color-neutral-600)',
-                  borderRadius: 999,
-                  padding: '7px 12px',
-                  fontSize: 12.5,
-                  fontWeight: 700,
-                  letterSpacing: '0.06em',
-                  textTransform: 'uppercase',
-                  fontFamily: 'inherit',
-                  cursor: 'pointer',
-                }}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
-          <button type="button" onClick={startApp} style={{ ...filledLink, padding: '11px 20px', fontSize: 14 }}>
-            {t.nav.start}
-          </button>
-        </nav>
+        <SiteNav
+          t={t}
+          lang={lang}
+          setLang={setLang}
+          route=""
+          navigate={navigate}
+          onEnterApp={startApp}
+        />
 
         <section style={{ position: 'relative', padding: 'clamp(48px,7vw,112px) 0 84px' }}>
           <div
@@ -630,7 +554,7 @@ export default function Landing({ t, lang, setLang, program, isPro, onEnterApp, 
         </div>
       </section>
 
-      <footer style={{ ...page, padding: '56px clamp(20px,5vw,72px)', fontSize: 13, lineHeight: 1.75, color: 'var(--color-neutral-600)' }}>
+      <SiteFooter t={t} navigate={navigate}>
         <div
           id="join"
           style={{
@@ -682,8 +606,7 @@ export default function Landing({ t, lang, setLang, program, isPro, onEnterApp, 
             </div>
           )}
         </div>
-        {t.footer}
-      </footer>
+      </SiteFooter>
     </div>
   );
 }

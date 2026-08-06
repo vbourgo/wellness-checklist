@@ -2,7 +2,14 @@
 
 const en = {
   code: 'en',
-  nav: { programme: 'The programme', science: 'The science', pricing: 'Pricing', start: 'Start free' },
+  nav: {
+    programme: 'The programme',
+    science: 'The science',
+    blog: 'Blog',
+    pricing: 'Pricing',
+    faq: 'FAQ',
+    start: 'Start free',
+  },
   hero: {
     l1: 'So small',
     l2: "you can't say no.",
@@ -193,7 +200,14 @@ const en = {
 
 const fr = {
   code: 'fr',
-  nav: { programme: 'Le programme', science: 'La science', pricing: 'Tarifs', start: 'Commencer' },
+  nav: {
+    programme: 'Le programme',
+    science: 'La science',
+    blog: 'Blog',
+    pricing: 'Tarifs',
+    faq: 'FAQ',
+    start: 'Commencer',
+  },
   hero: {
     l1: 'Si petit',
     l2: 'que tu ne peux pas refuser.',

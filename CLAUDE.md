@@ -8,18 +8,23 @@ sur des variables CSS issues de `src/theme.js`.
 
 ```
 src/
-  App.jsx            racine : thème, langue, site ↔ app (#/app)
+  App.jsx            racine : thème, langue, routes par hash
   theme.js           tokens Grove (sauge sur sable) → variables CSS
   index.css          fond global + @font-face auto-hébergés
   data/program.js    8 semaines × 4 habitudes (en + fr), sources et DOI
   data/copy.js       tous les textes d'interface (en/fr)
+  data/pages.js      contenu Tarifs / Blog / FAQ (en + fr)
   lib/store.js       état + persistance localStorage (clé `tinywell.grove.v1`)
   lib/useMedia.js    media queries
-  screens/Landing.jsx
+  screens/           Landing, Pricing, Blog, Faq, SiteChrome (nav + footer), webUi
   app/               TinyApp (shell), Today, Weeks, Coach, Account, Sheets
   components/Icons.jsx  glyphes Lucide inlinés
 public/fonts/        Caprasimo + Figtree (woff2)
 ```
+
+Routes (pas de routeur, juste le hash) : `` (landing), `#/pricing`, `#/blog`,
+`#/faq`, `#/app`. Les ancres de la landing (`#program`, `#science`, `#join`)
+restent des ancres : `navigate('', 'program')` revient à l'accueil puis scrolle.
 
 ## Commandes
 
