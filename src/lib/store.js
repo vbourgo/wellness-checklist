@@ -33,10 +33,19 @@ const blank = () => ({
   nudge: false,
 });
 
-function load() {
-  if (typeof localStorage === 'undefined') return blank();
+// Reading `localStorage` itself throws in a sandboxed frame or with cookies
+// blocked, so every access goes through here and the app carries on without it.
+function store() {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY));
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+function load() {
+  try {
+    const raw = JSON.parse(store()?.getItem(KEY));
     if (!raw || typeof raw !== 'object') return blank();
     return { ...blank(), ...raw, cues: { ...blank().cues, ...(raw.cues || {}) } };
   } catch {
@@ -46,7 +55,7 @@ function load() {
 
 function persist(state) {
   try {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    store()?.setItem(KEY, JSON.stringify(state));
   } catch {
     /* private mode, quota — the app still works for this session */
   }
