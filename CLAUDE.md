@@ -1,6 +1,25 @@
 # CLAUDE.md — Wellness Checklist
 
-Petite application React + Vite de checklist bien-être. Projet minimal : toute l'app est dans `src/App.jsx`, entrée dans `src/main.jsx`. Pas de backend.
+Application React + Vite (tinywell) : une landing marketing et l'app quotidienne
+« Grove ». Pas de backend, pas de routeur, pas de framework CSS — styles inline
+sur des variables CSS issues de `src/theme.js`.
+
+## Structure
+
+```
+src/
+  App.jsx            racine : thème, langue, site ↔ app (#/app)
+  theme.js           tokens Grove (sauge sur sable) → variables CSS
+  index.css          fond global + @font-face auto-hébergés
+  data/program.js    8 semaines × 4 habitudes (en + fr), sources et DOI
+  data/copy.js       tous les textes d'interface (en/fr)
+  lib/store.js       état + persistance localStorage (clé `tinywell.grove.v1`)
+  lib/useMedia.js    media queries
+  screens/Landing.jsx
+  app/               TinyApp (shell), Today, Weeks, Coach, Account, Sheets
+  components/Icons.jsx  glyphes Lucide inlinés
+public/fonts/        Caprasimo + Figtree (woff2)
+```
 
 ## Commandes
 
@@ -14,4 +33,11 @@ npm run preview
 ## Conventions
 
 - Seul dépôt **public** du compte GitHub (vbourgo) : ne rien y committer de personnel ou de sensible.
-- Garder le projet volontairement simple — pas de dépendances supplémentaires sans demander.
+- Garder le projet volontairement simple — pas de dépendances supplémentaires sans demander
+  (les icônes Lucide sont inlinées plutôt qu'installées).
+- Trois mécaniques à ne pas casser : l'app ouvre sur **Today**, les huit cercles
+  **ne font que se remplir** (jamais de série perdue), et le bilan du soir est le
+  point de retour. Les semaines verrouillées restent **lisibles** : seul
+  l'enregistrement est payant.
+- Contraste : un texte courant sur un aplat d'accent utilise le palier **700**
+  comme fond, jamais la couleur de base.
