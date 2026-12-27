@@ -1,59 +1,32 @@
-// Shared web-side styles: the page gutter, the two pill shapes and the
-// section kicker, used by the landing and by the Pricing / Blog / FAQ pages.
+// Shared site styles: the page gutter, titles and the two button shapes.
+import { filled, ghost } from '../app/ui.jsx';
 
-export const page = { maxWidth: 1200, margin: '0 auto', padding: '0 clamp(20px,5vw,72px)' };
+export const page = { maxWidth: 1160, margin: '0 auto', padding: '0 clamp(20px,5vw,56px)' };
 
-export const filledLink = {
-  border: 'none',
-  background: 'var(--color-accent)',
-  color: 'var(--color-neutral-100)',
-  borderRadius: 999,
-  padding: '14px 26px',
-  fontSize: 15,
-  fontWeight: 700,
-  fontFamily: 'inherit',
-  textDecoration: 'none',
-  cursor: 'pointer',
-  display: 'inline-block',
-};
-
-export const outlineLink = {
-  border: '1.5px solid var(--color-neutral-400)',
-  background: 'transparent',
-  color: 'var(--color-neutral-800)',
-  borderRadius: 999,
-  padding: '14px 24px',
-  fontSize: 15,
-  fontWeight: 600,
-  fontFamily: 'inherit',
-  textDecoration: 'none',
-  cursor: 'pointer',
-  display: 'inline-block',
-};
-
-export const sectionKicker = {
-  fontSize: 13,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
-  fontWeight: 600,
-  color: 'var(--color-accent-700)',
-  marginBottom: 18,
-};
+export const primary = { ...filled, minHeight: 52, padding: '12px 26px', fontSize: 17 };
+export const secondary = { ...ghost, minHeight: 52, padding: '12px 24px', fontSize: 17 };
 
 export const pageTitle = {
-  fontFamily: 'var(--font-heading)',
-  fontWeight: 400,
-  fontSize: 'clamp(34px,4.4vw,56px)',
-  lineHeight: 1.12,
-  letterSpacing: '-0.02em',
+  fontWeight: 800,
+  fontSize: 'clamp(36px,4.8vw,60px)',
+  lineHeight: 1.06,
+  letterSpacing: '-0.035em',
   margin: '0 0 18px',
-  maxWidth: '20ch',
+  maxWidth: '18ch',
+};
+
+export const sectionTitle = {
+  fontWeight: 800,
+  fontSize: 'clamp(28px,3.4vw,42px)',
+  lineHeight: 1.12,
+  letterSpacing: '-0.03em',
+  margin: '0 0 14px',
 };
 
 export const lead = {
-  fontSize: 17,
-  lineHeight: 1.7,
+  fontSize: 18,
+  lineHeight: 1.6,
   color: 'var(--color-neutral-700)',
   margin: 0,
-  maxWidth: '58ch',
+  maxWidth: '56ch',
 };

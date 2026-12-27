@@ -1,4 +1,4 @@
-// Lucide glyphs, inlined. stroke-width 2.75, no fills.
+// Lucide glyphs, inlined. No fills.
 
 const base = {
   viewBox: '0 0 24 24',
@@ -7,29 +7,21 @@ const base = {
   strokeWidth: 2.75,
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
+  'aria-hidden': true,
 };
 
-export function Check({ size = 15, color = '#fff' }) {
-  return (
-    <svg width={size} height={size} {...base} stroke={color} style={{ display: 'block' }}>
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
+const glyph = (paths) =>
+  function Glyph({ size = 18, color }) {
+    return (
+      <svg width={size} height={size} {...base} style={{ display: 'block', flex: 'none', color }}>
+        {paths.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </svg>
+    );
+  };
 
-export function Lock({ size = 18 }) {
-  return (
-    <svg width={size} height={size} {...base} style={{ display: 'block' }}>
-      <rect width="18" height="11" x="3" y="11" rx="2" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
-  );
-}
-
-export function ChevronRight({ size = 18, color = 'var(--color-neutral-500)' }) {
-  return (
-    <svg width={size} height={size} {...base} style={{ display: 'block', color, flex: 'none' }}>
-      <path d="m9 18 6-6-6-6" />
-    </svg>
-  );
-}
+export const Check = glyph(['M20 6 9 17l-5-5']);
+export const ChevronRight = glyph(['m9 18 6-6-6-6']);
+export const ChevronDown = glyph(['m6 9 6 6 6-6']);
+export const Plus = glyph(['M5 12h14', 'M12 5v14']);

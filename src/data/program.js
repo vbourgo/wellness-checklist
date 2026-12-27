@@ -1,14 +1,13 @@
-// Generated from the 8-week programme content. Week-level copy follows the
-// Grove redesign; habit content, sources and DOIs are the programme's own.
+// Eight levels of four habits, in English and French. Ids keep their original
+// `w<level>h<habit>` form because saved progress refers to them.
 
 export const PROGRAM = [
   {
     "n": 1,
     "title": "Reset Your Biology",
     "theme": "Circadian foundations",
-    "tagline": "Align your body clock — everything else in the programme builds on this one week.",
+    "tagline": "Align your body clock — everything else in the programme builds on this level.",
     "science": "Circadian synchronisation (Saper et al., Science 2005) is the master regulator of mood, energy and sleep quality — which is why it goes first.",
-    "free": true,
     "habits": [
       {
         "id": "w1h1",
@@ -86,7 +85,6 @@ export const PROGRAM = [
     "theme": "Embodied wellbeing",
     "tagline": "Hydrate, breathe, move — your body speaks before your mind does, so it goes second.",
     "science": "Embodied cognition research (Niedenthal, Science 2007) shows body states shape emotional experience directly, not the other way round.",
-    "free": true,
     "habits": [
       {
         "id": "w2h1",
@@ -164,7 +162,6 @@ export const PROGRAM = [
     "theme": "Positive emotions",
     "tagline": "Rewire your default emotional frequency — specifically, not generically.",
     "science": "GGIA Berkeley's gratitude practices are among the most replicated interventions in positive psychology, with effect sizes rivalling CBT for mild depression.",
-    "free": false,
     "habits": [
       {
         "id": "w3h1",
@@ -177,7 +174,7 @@ export const PROGRAM = [
           "Entries can be small everyday events or bigger milestones.",
           "Always add the 'why': 'the barista remembered my order — I felt seen because I rarely feel recognised in this new city'.",
           "Do it at the same time each evening, ideally 10–30 minutes before sleep, as the final act of the day.",
-          "If you miss a day, do not backfill — just start again tomorrow. The habit is the streak, not the perfection."
+          "If you miss a day, do not backfill — just start again tomorrow. What counts is coming back, not being perfect."
         ],
         "benefit": "The 'Three Good Things' exercise is one of the most replicated interventions in positive psychology. In Seligman's landmark 2005 study (and Emmons & McCullough, 2003), participants who did this for just one week reported higher happiness and lower depressive symptoms — and the effects were still measurable 6 months later. Writing engages episodic memory more deeply than thinking, trains your brain to scan for positive events during the day, and displaces the negativity bias that evolution built in. It takes 5 minutes and is free.",
         "source": "Emmons & McCullough, J. Personality & Social Psychology 2003",
@@ -185,7 +182,7 @@ export const PROGRAM = [
       },
       {
         "id": "w3h2",
-        "title": "Write one gratitude letter this week",
+        "title": "Write one gratitude letter",
         "micro": "To anyone, living or not. You don't have to send it.",
         "time": "20 min once",
         "howTo": [
@@ -242,7 +239,6 @@ export const PROGRAM = [
     "theme": "Relational wealth",
     "tagline": "The strongest predictor of a long, happy life is the quality of your relationships.",
     "science": "The Harvard Study of Adult Development followed 724 men for eight decades: relationship quality at 50 predicted health at 80 better than cholesterol did.",
-    "free": false,
     "habits": [
       {
         "id": "w4h1",
@@ -320,7 +316,6 @@ export const PROGRAM = [
     "theme": "Awareness & wonder",
     "tagline": "Where attention goes, wellbeing follows.",
     "science": "Eight weeks of mindfulness training produced measurable grey-matter change in the hippocampus and amygdala (Hölzel et al., MGH 2011).",
-    "free": false,
     "habits": [
       {
         "id": "w5h1",
@@ -398,18 +393,17 @@ export const PROGRAM = [
     "theme": "Physical foundation",
     "tagline": "Your body is your oldest emotional regulation tool.",
     "science": "A Lancet Psychiatry analysis of 1.2 million adults found people who exercised reported 43% fewer poor mental health days than those who did not.",
-    "free": false,
     "habits": [
       {
         "id": "w6h1",
-        "title": "Aerobic exercise 3x this week",
+        "title": "Aerobic exercise 3x per week",
         "micro": "20–30 min at conversational intensity",
         "time": "3x20 min",
         "howTo": [
-          "Choose any aerobic activity you can realistically do 3 times this week: brisk walking, cycling, swimming, jogging, dancing, rowing.",
+          "Choose any aerobic activity you can realistically do 3 times a week: brisk walking, cycling, swimming, jogging, dancing, rowing.",
           "Target intensity: the 'talk test' — you can speak a full sentence but you would not choose to sing.",
           "Schedule all 3 sessions in your calendar now, as fixed appointments with yourself. Decide: which 3 days, what time, what activity.",
-          "Missing one session does not break the streak — simply do the next one. Perfection is the enemy of consistency.",
+          "Missing one session undoes nothing — simply do the next one. Perfection is the enemy of consistency.",
           "No gym required: a 20-minute run outside, a cycle to work, or a swim in the local pool all qualify.",
           "If you feel resistance, reduce the target to 15 minutes rather than skip — showing up matters more than duration."
         ],
@@ -445,7 +439,7 @@ export const PROGRAM = [
           "Apply the 3-box rule for everything you removed: keep (daily use), donate/pass on, bin.",
           "Set a rule: once this surface is clear, it operates on a 1-in-1-out policy.",
           "Take a before/after photo and keep it in your phone — visual evidence that change happened is motivating.",
-          "Do not expand to other surfaces this week — one surface done completely beats five surfaces started."
+          "Do not expand to other surfaces yet — one surface done completely beats five surfaces started."
         ],
         "benefit": "Clutter creates persistent background cognitive load — an unconscious demand on working memory and attention that you never fully escape while in the same space. McMains & Kastner (Journal of Neuroscience, 2011, Princeton) showed that competing visual stimuli actively suppress neural activity in regions responsible for focus and decision-making. Reducing visible clutter has measurable effects on cortisol, sustained attention and decision fatigue. The one-surface rule works because it is completable in one session, which produces the closure effect that motivates the next step.",
         "source": "McMains & Kastner, J. Neuroscience 2011",
@@ -476,7 +470,6 @@ export const PROGRAM = [
     "theme": "Inner compass",
     "tagline": "Treating yourself as you would treat a friend is not weakness — it is the better predictor of resilience.",
     "science": "Kristin Neff's work shows self-compassion predicts emotional resilience more strongly than self-esteem, and without self-esteem's fragility.",
-    "free": false,
     "habits": [
       {
         "id": "w7h1",
@@ -554,16 +547,15 @@ export const PROGRAM = [
     "theme": "Your permanent stack",
     "tagline": "Habits do not need discipline — they need identity. You choose the five you keep.",
     "science": "BJ Fogg's Stanford research: habits last through friction reduction and celebration, never through motivation alone.",
-    "free": false,
     "habits": [
       {
         "id": "w8h1",
-        "title": "Review your 8-week habit stack",
+        "title": "Review your habit stack",
         "micro": "Which 5 had the biggest impact? Keep those as non-negotiables.",
         "time": "20 min once",
         "howTo": [
           "Set aside 20 minutes — ideally on the same day every week going forward as your 'weekly review' ritual.",
-          "Go through the program week by week. For each habit, rate it 1–5: how much did it change how you feel?",
+          "Go through the programme level by level. For each habit, rate it 1–5: how much did it change how you feel?",
           "Identify the top 5 habits by personal impact. These become your non-negotiables — the habits you protect first.",
           "For the others: keep if enjoyable, modify if almost working, drop entirely if genuinely incompatible with your life.",
           "Write your final 5 non-negotiables on a card or sticky note and put it somewhere you will see every morning.",
@@ -596,8 +588,8 @@ export const PROGRAM = [
         "micro": "Your non-negotiables, your values, your three anchors",
         "time": "30 min once",
         "howTo": [
-          "Section 1: My 5 non-negotiable daily habits (from week 8 review). Write them out as if instructions to your future self: 'Every day I do...'",
-          "Section 2: My values in 3 words (from the good life sentences in week 7). Simple nouns: 'depth, presence, creation'.",
+          "Section 1: My 5 non-negotiable daily habits (from your level 8 review). Write them out as if instructions to your future self: 'Every day I do...'",
+          "Section 2: My values in 3 words (from the good life sentences in level 7). Simple nouns: 'depth, presence, creation'.",
           "Section 3: What I do when I am struggling — coping anchor: 'When I notice I am off track, I always start with: breathe, walk, call someone.'",
           "Section 4 (optional): My warning signs — the specific thoughts or behaviours that appear first when I am deteriorating.",
           "Print or hand-write it. Make it physical — digital documents get forgotten.",
@@ -613,10 +605,10 @@ export const PROGRAM = [
         "micro": "Note what changed. Tell someone. Mark the moment.",
         "time": "10 min",
         "howTo": [
-          "Write 3 specific things that are genuinely different about you compared to 8 weeks ago. Not what you did — what changed.",
+          "Write 3 specific things that are genuinely different about you compared to when you started. Not what you did — what changed.",
           "Tell one person whose opinion matters to you what you accomplished, why it was difficult, and what it means to you.",
           "Do something that feels like a genuine reward — a meal you love, an experience you have been postponing, a meaningful purchase.",
-          "Set a reminder for 3 months from today: 'Review my wellbeing OS and choose the next 8 weeks.'",
+          "Set a reminder for 3 months from today: 'Review my wellbeing OS and choose my next habits.'",
           "Take one photo or write one sentence that captures this moment and why it mattered.",
           "The program does not end here — it restarts. You now know which levers move you. Pull them."
         ],
@@ -633,9 +625,8 @@ export const PROGRAM_FR = [
     "n": 1,
     "title": "Réinitialiser ta biologie",
     "theme": "Fondations circadiennes",
-    "tagline": "Synchronise ton horloge biologique — tout le reste du programme se construit sur cette semaine.",
+    "tagline": "Synchronise ton horloge biologique — tout le reste du programme se construit sur ce palier.",
     "science": "La synchronisation circadienne (Saper et al., Science 2005) est le régulateur maître de l'humeur, de l'énergie et du sommeil — d'où sa place en premier.",
-    "free": true,
     "habits": [
       {
         "id": "w1h1",
@@ -645,9 +636,9 @@ export const PROGRAM_FR = [
         "howTo": [
           "Mets un rappel récurrent sur ton téléphone, 15 minutes après ton réveil, pour ne pas oublier les 3 premiers jours.",
           "Sors dans les 30 minutes suivant le réveil — un balcon, un jardin, une terrasse ou le chemin jusqu'à la boulangerie.",
-          "Ne porte pas de lunettes de soleil : la lumière extérieure est 10 à 50 fois plus intense que la lumière intérieure.",
-          "Ciel dégagé : 5 à 10 minutes suffisent. Ciel couvert : vise 15 à 20 minutes. Pluie ou avant le lever du soleil : utilise une lampe de luminothérapie 10 000 lux.",
-          "Tu ne peux pas sortir ? Assieds-toi à moins d'un mètre d'une fenêtre grande ouverte orientée vers la lumière.",
+          "Ne porte pas de lunettes de soleil : la lumière extérieure est 10 à 50 fois plus intense que la lumière intérieure.",
+          "Ciel dégagé : 5 à 10 minutes suffisent. Ciel couvert : vise 15 à 20 minutes. Pluie ou avant le lever du soleil : utilise une lampe de luminothérapie 10 000 lux.",
+          "Tu ne peux pas sortir ? Assieds-toi à moins d'un mètre d'une fenêtre grande ouverte orientée vers la lumière.",
           "Associe-le à une routine existante (café dehors, promener le chien, 5 minutes d'étirements) pour que ça devienne automatique en une semaine."
         ],
         "benefit": "La lumière matinale dans les 30 minutes suivant le réveil est le zeitgeber le plus puissant — le signal biologique qui synchronise ton noyau suprachiasmatique, l'horloge maître de ton hypothalamus. Elle déclenche une montée du cortisol qui augmente la vigilance diurne et, 14 à 16 heures plus tard, initie la libération de mélatonine qui facilite l'endormissement. Les données de Huberman Lab et de Leproult & Van Cauter (Sleep, 2010) montrent que les personnes qui s'exposent régulièrement à la lumière matinale s'endorment plus vite, ont moins de réveils nocturnes et rapportent une humeur et une concentration améliorées en 7 à 10 jours — sans coût ni effets secondaires.",
@@ -662,12 +653,12 @@ export const PROGRAM_FR = [
         "howTo": [
           "Choisis une heure de réveil que tu peux tenir chaque jour — week-ends, vacances et lendemains de soirée inclus.",
           "Un seul réveil, pas de snooze. Place le téléphone de l'autre côté de la pièce pour être obligé de te lever.",
-          "Trop fatigué(e) ? Couche-toi 30 minutes plus tôt ce soir plutôt que de faire la grasse matinée demain.",
+          "Trop fatigué(e) ? Couche-toi 30 minutes plus tôt ce soir plutôt que de faire la grasse matinée demain.",
           "Après une mauvaise nuit, accepte la fatigue et tiens l'horaire — la pression de sommeil se reconstruit en 24 à 48 heures.",
-          "Les week-ends sont où l'habitude se fait ou se défait : une grasse matinée de 90 minutes crée un mini-décalage horaire qui coûte toute la semaine.",
+          "Les week-ends sont où l'habitude se fait ou se défait : une grasse matinée de 90 minutes crée un mini-décalage horaire qui coûte toute la semaine.",
           "Tiens 14 jours complets avant de juger l'effet — les 3 premiers matins sont les plus durs, ensuite ça devient automatique."
         ],
-        "benefit": "Phillips et al. (Science Advances, 2017) ont suivi des étudiants de Harvard et découvert que la régularité des horaires de sommeil était un meilleur prédicteur de la performance académique et de l'humeur que le nombre total d'heures dormies. Une heure de réveil fixe ancre tous les processus circadiens en aval : les hormones de la faim, les cycles de testostérone et de cortisol, la température corporelle et les fenêtres de performance cognitive optimale.",
+        "benefit": "Phillips et al. (Science Advances, 2017) ont suivi des étudiants de Harvard et découvert que la régularité des horaires de sommeil était un meilleur prédicteur de la performance académique et de l'humeur que le nombre total d'heures dormies. Une heure de réveil fixe ancre tous les processus circadiens en aval : les hormones de la faim, les cycles de testostérone et de cortisol, la température corporelle et les fenêtres de performance cognitive optimale.",
         "source": "Phillips et al., Science Advances 2017",
         "sourceUrl": "https://doi.org/10.1126/sciadv.1601666"
       },
@@ -678,7 +669,7 @@ export const PROGRAM_FR = [
         "time": "5 min installation",
         "howTo": [
           "Commande ou achète un réveil basique ce soir — n'importe quelle pharmacie ou supermarché en vend pour moins de 10€.",
-          "Choisis un endroit fixe pour charger ton téléphone hors de la chambre : couloir, plan de travail cuisine, salon.",
+          "Choisis un endroit fixe pour charger ton téléphone hors de la chambre : couloir, plan de travail cuisine, salon.",
           "Active le mode Ne pas déranger de 21h à 7h — autorise les appels des 'favoris' pour les vraies urgences.",
           "Préviens ta famille et tes proches la première semaine pour qu'ils ne s'attendent pas à des réponses tardives.",
           "Si l'anxiété monte les 3 premières nuits, éloigne le téléphone encore plus plutôt que de le rapprocher.",
@@ -694,14 +685,14 @@ export const PROGRAM_FR = [
         "micro": "Night Shift programmé — une fois réglé, oublié à jamais",
         "time": "2 min installation",
         "howTo": [
-          "iPhone : Réglages → Affichage et luminosité → Night Shift → Programmé → de 19h à 7h, curseur sur 'Plus chaud'.",
-          "Mac : Préférences système → Moniteurs → Night Shift → Programmé → personnalisé de 19h à 7h.",
-          "Android : Paramètres → Affichage → Mode nuit / Confort visuel → Programmer → à partir du coucher du soleil.",
-          "Windows : Paramètres → Système → Affichage → Éclairage nocturne → Programmer → activer de 19h.",
-          "Pour un effet renforcé : installe f.lux sur ordinateur, ou porte des lunettes orange bloquant la lumière bleue après 20h.",
+          "iPhone : Réglages → Affichage et luminosité → Night Shift → Programmé → de 19h à 7h, curseur sur 'Plus chaud'.",
+          "Mac : Préférences système → Moniteurs → Night Shift → Programmé → personnalisé de 19h à 7h.",
+          "Android : Paramètres → Affichage → Mode nuit / Confort visuel → Programmer → à partir du coucher du soleil.",
+          "Windows : Paramètres → Système → Affichage → Éclairage nocturne → Programmer → activer de 19h.",
+          "Pour un effet renforcé : installe f.lux sur ordinateur, ou porte des lunettes orange bloquant la lumière bleue après 20h.",
           "Diminue les lumières au plafond le soir — utilise des lampes, bougies ou LED chauds (2700K ou moins)."
         ],
-        "benefit": "Chang et al. (PNAS, 2015) ont comparé la lecture sur liseuse rétroéclairée versus livre imprimé avant de dormir : la lumière bleue a supprimé la mélatonine de plus de 50%, retardé l'endormissement de 10 minutes en moyenne, réduit le sommeil paradoxal et rendu les participants plus groggy le lendemain malgré un nombre d'heures identique. Les longueurs d'onde bleues (460–480 nm) sont exactement le signal que ton cerveau utilise pour détecter la lumière du jour. Les filtrer supprime ce faux signal dès la première nuit.",
+        "benefit": "Chang et al. (PNAS, 2015) ont comparé la lecture sur liseuse rétroéclairée versus livre imprimé avant de dormir : la lumière bleue a supprimé la mélatonine de plus de 50%, retardé l'endormissement de 10 minutes en moyenne, réduit le sommeil paradoxal et rendu les participants plus groggy le lendemain malgré un nombre d'heures identique. Les longueurs d'onde bleues (460–480 nm) sont exactement le signal que ton cerveau utilise pour détecter la lumière du jour. Les filtrer supprime ce faux signal dès la première nuit.",
         "source": "Chang et al., PNAS 2015",
         "sourceUrl": "https://doi.org/10.1073/pnas.1418490112"
       }
@@ -713,7 +704,6 @@ export const PROGRAM_FR = [
     "theme": "Bien-être incarné",
     "tagline": "Hydrate, respire, bouge — ton corps parle avant ton esprit, d'où sa deuxième place.",
     "science": "Les recherches sur la cognition incarnée (Niedenthal, Science 2007) montrent que les états corporels façonnent directement l'expérience émotionnelle, et non l'inverse.",
-    "free": true,
     "habits": [
       {
         "id": "w2h1",
@@ -725,10 +715,10 @@ export const PROGRAM_FR = [
           "Bois-le entièrement dans les 10 premières minutes du réveil, avant le café, le thé, la nourriture ou le téléphone.",
           "Ajoute une pincée de sel de mer, un filet de citron ou un mélange d'électrolytes pour améliorer l'absorption.",
           "L'eau à température ambiante est absorbée plus vite que l'eau froide — évite les glaçons au réveil.",
-          "En déplacement ? Utilise une bouteille que tu as déjà — la constance compte plus que le récipient.",
+          "En déplacement ? Utilise une bouteille que tu as déjà — la constance compte plus que le récipient.",
           "Associe-le à une autre action matinale (poser les pieds sur le sol froid, ouvrir les rideaux) pour ancrer la routine."
         ],
-        "benefit": "Ganio et al. (British Journal of Nutrition, 2011) ont montré qu'une déshydratation légère de 1 à 2 % — normale après une nuit sans liquide — altère la mémoire à court terme, la concentration, l'humeur et augmente la fatigue perçue en 30 minutes. Ton corps perd 300 à 500 ml durant la nuit par la respiration et la transpiration. Se réhydrater immédiatement restaure le volume plasmatique, soutient la circulation cérébrale et offre un coup de boost en énergie fiable et peu coûteux.",
+        "benefit": "Ganio et al. (British Journal of Nutrition, 2011) ont montré qu'une déshydratation légère de 1 à 2 % — normale après une nuit sans liquide — altère la mémoire à court terme, la concentration, l'humeur et augmente la fatigue perçue en 30 minutes. Ton corps perd 300 à 500 ml durant la nuit par la respiration et la transpiration. Se réhydrater immédiatement restaure le volume plasmatique, soutient la circulation cérébrale et offre un coup de boost en énergie fiable et peu coûteux.",
         "source": "Ganio et al., British Journal of Nutrition 2011",
         "sourceUrl": "https://doi.org/10.1017/S0007114511002005"
       },
@@ -752,7 +742,7 @@ export const PROGRAM_FR = [
       {
         "id": "w2h3",
         "title": "Retarder le premier café de 90 minutes",
-        "micro": "Le cortisol pic à l'heure 1 — la caféine est alors gaspillée",
+        "micro": "Le cortisol culmine dans la première heure — la caféine est alors gaspillée",
         "time": "0 effort",
         "howTo": [
           "Programme un rappel 'café autorisé' exactement 90 minutes après ton réveil.",
@@ -772,12 +762,12 @@ export const PROGRAM_FR = [
         "micro": "Remplace un segment de trajet définitivement",
         "time": "20 min/jour",
         "howTo": [
-          "Choisis un trajet existant et modifie-le définitivement : descends un arrêt plus tôt, gare-toi 10 minutes plus loin.",
-          "Pas de trajet ? Marche immédiatement après le petit-déjeuner ou après le déjeuner.",
+          "Choisis un trajet existant et modifie-le définitivement : descends un arrêt plus tôt, gare-toi 10 minutes plus loin.",
+          "Pas de trajet ? Marche immédiatement après le petit-déjeuner ou après le déjeuner.",
           "Laisse ton téléphone dans ta poche — cette marche est un temps de pensée, pas un temps de contenu.",
           "Choisis le parcours le plus vert ou le plus ouvert disponible — la nature amplifie l'effet.",
           "Marche à une allure confortable. Ce n'est pas de l'exercice — c'est de l'hygiène de mouvement.",
-          "Pluie ou froid : mets la bonne veste et vas-y quand même. Rater la marche à cause de la météo, c'est ainsi que l'habitude meurt."
+          "Pluie ou froid : mets la bonne veste et vas-y quand même. Rater la marche à cause de la météo, c'est ainsi que l'habitude meurt."
         ],
         "benefit": "La marche quotidienne non intentionnelle est l'habitude de longévité la plus constante dans les cinq Zones Bleues (Buettner, National Geographic 2005). Elle améliore la santé cardiovasculaire, réduit la mortalité toutes causes de 20 à 30%, abaisse la glycémie et est fortement protectrice contre la dépression. Contrairement à l'exercice structuré, la marche ne nécessite aucune récupération, ne produit aucun risque de blessure, et se cumule sans effort sur des décennies.",
         "source": "Buettner, Blue Zones — National Geographic 2005",
@@ -791,7 +781,6 @@ export const PROGRAM_FR = [
     "theme": "Émotions positives",
     "tagline": "Recâble ta fréquence émotionnelle par défaut — de façon spécifique, pas générique.",
     "science": "Les pratiques de gratitude du GGIA Berkeley comptent parmi les interventions les plus répliquées en psychologie positive, avec des tailles d'effet rivalisant avec la TCC pour la dépression légère.",
-    "free": false,
     "habits": [
       {
         "id": "w3h1",
@@ -801,8 +790,8 @@ export const PROGRAM_FR = [
         "howTo": [
           "Chaque soir, écris trois choses qui se sont bien passées aujourd'hui et explique brièvement pourquoi.",
           "Utilise un carnet papier — pas ton téléphone — et garde-le sur ta table de nuit.",
-          "Les entrées peuvent être petites ou grandes : 'j'ai réussi à sortir du lit', 'mon collègue a ri de ma blague'.",
-          "Ajoute toujours le 'pourquoi' : 'le barista se souvient de ma commande — je me suis senti(e) reconnu(e) dans cette nouvelle ville'.",
+          "Les entrées peuvent être petites ou grandes : 'j'ai réussi à sortir du lit', 'mon collègue a ri de ma blague'.",
+          "Ajoute toujours le 'pourquoi' : 'le barista se souvient de ma commande — je me suis senti(e) reconnu(e) dans cette nouvelle ville'.",
           "Fais-le à la même heure chaque soir, idéalement 10 à 30 minutes avant de dormir.",
           "Si tu rates un jour, ne rattrape pas — recommence simplement le lendemain."
         ],
@@ -812,12 +801,12 @@ export const PROGRAM_FR = [
       },
       {
         "id": "w3h2",
-        "title": "Écrire une lettre de gratitude cette semaine",
+        "title": "Écrire une lettre de gratitude",
         "micro": "À n'importe qui, vivant ou non. Tu n'es pas obligé(e) de l'envoyer.",
         "time": "20 min une fois",
         "howTo": [
           "Choisis une personne qui a eu un impact significatif sur ta vie et n'a jamais été vraiment remerciée.",
-          "Écris une lettre complète (300+ mots) : décris précisément ce qu'elle a fait, comment ça t'a affecté(e) et où tu en es aujourd'hui.",
+          "Écris une lettre complète (300+ mots) : décris précisément ce qu'elle a fait, comment ça t'a affecté(e) et où tu en es aujourd'hui.",
           "Utilise des détails concrets — nomme le moment, les mots, la sensation.",
           "Tu n'es pas obligé(e) de l'envoyer. Mais si tu peux la lire à voix haute en personne, l'effet est mesuralement plus grand.",
           "Si la personne est décédée, écris quand même — le bénéfice vient de l'auteur, pas du destinataire.",
@@ -835,10 +824,10 @@ export const PROGRAM_FR = [
         "howTo": [
           "Choisis un moment qui existe déjà dans ta journée — la première gorgée de café, un repas, une promenade.",
           "Quand ce moment arrive, arrête-toi. Pose ton téléphone. Prends une respiration lente.",
-          "Remarque trois détails sensoriels : un son, une texture, une température ou une odeur.",
-          "Dis intérieurement : 'Je suis ici, et c'est bien.' Reste dans le moment 20 à 30 secondes.",
+          "Remarque trois détails sensoriels : un son, une texture, une température ou une odeur.",
+          "Dis intérieurement : 'Je suis ici, et c'est bien.' Reste dans le moment 20 à 30 secondes.",
           "Reviens au même moment chaque jour pour ancrer l'habitude — la nouveauté n'est pas le but, l'attention l'est.",
-          "Pas d'applis, pas de minuteries, pas de photos : savourer à travers un écran n'est pas savourer."
+          "Pas d'applis, pas de minuteries, pas de photos : savourer à travers un écran n'est pas savourer."
         ],
         "benefit": "Savourer — l'amplification et la prolongation délibérées d'une expérience positive — est l'une des compétences de bonheur les plus efficaces et les moins pratiquées. Bryant & Veroff (2007) montrent qu'elle stimule indépendamment la satisfaction de vie sur 4 semaines et interrompt directement l'adaptation hédonique. Juste 20 à 30 secondes d'attention complète convertit un événement ordinaire en un souvenir positif stocké.",
         "source": "Bryant & Veroff, Savoring: A New Model of Positive Experience 2007",
@@ -854,7 +843,7 @@ export const PROGRAM_FR = [
           "Téléphone retourné dans un tiroir, un sac ou une autre pièce — pas à côté de l'assiette.",
           "Assieds-toi à table. Manger debout ou à ton bureau ne compte pas.",
           "Mâche chaque bouchée un peu plus que d'habitude et pose les couverts entre les bouchées.",
-          "Remarque 3 choses sur la nourriture : température, texture et une note de saveur.",
+          "Remarque 3 choses sur la nourriture : température, texture et une note de saveur.",
           "Si tu manges avec d'autres, utilise le temps pour une vraie conversation — pas de télé en fond sonore."
         ],
         "benefit": "La pleine conscience alimentaire réduit les portions de 20 à 30% sans effort conscient, améliore la digestion et renforce les signaux naturels de faim-satiété que les distractions suppriment (Allirot et al., British Journal of Nutrition, 2013). Manger en scrollant te déconnecte du feedback intéroceptif — c'est pourquoi il est si facile de finir un paquet de chips sans s'en rendre compte.",
@@ -868,8 +857,7 @@ export const PROGRAM_FR = [
     "title": "Vitalité sociale",
     "theme": "Richesse relationnelle",
     "tagline": "Le prédicteur le plus puissant d'une vie longue et heureuse est la qualité de tes relations.",
-    "science": "La Harvard Study of Adult Development a suivi 724 hommes pendant huit décennies : la qualité des relations à 50 ans prédisait la santé à 80 ans mieux que le cholestérol.",
-    "free": false,
+    "science": "La Harvard Study of Adult Development a suivi 724 hommes pendant huit décennies : la qualité des relations à 50 ans prédisait la santé à 80 ans mieux que le cholestérol.",
     "habits": [
       {
         "id": "w4h1",
@@ -878,11 +866,11 @@ export const PROGRAM_FR = [
         "time": "15 min/jour",
         "howTo": [
           "Choisis la voix ou la vidéo plutôt que le texte — le ton de voix transporte 40% des informations émotionnelles.",
-          "Commence par une vraie question : 'Comment tu vas vraiment ?' ou 'Qu'est-ce qui occupe ton esprit cette semaine ?'",
+          "Commence par une vraie question : 'Comment tu vas vraiment ?' ou 'Qu'est-ce qui occupe ton esprit cette semaine ?'",
           "Écoute sans préparer ta prochaine phrase. Pose une question de suivi avant de partager ton propre avis.",
           "Vise au moins une personne par jour — famille, ami(e), collègue, voisin(e). Fais tourner la liste.",
           "15 minutes suffisent. La qualité prime sur la durée.",
-          "Si la journée est trop chargée : envoie un message vocal de 30 secondes avec une vraie question."
+          "Si la journée est trop chargée : envoie un message vocal de 30 secondes avec une vraie question."
         ],
         "benefit": "La Harvard Study of Adult Development — la plus longue étude longitudinale sur le bien-être humain (80+ ans, 724 hommes) — conclut que la qualité des relations est le prédicteur le plus fort de santé et de bonheur à 80 ans (Waldinger & Schulz, The Good Life, 2023). Même un contact bref et régulier active la libération d'ocytocine, tamponne le cortisol et soutient la fonction immunitaire.",
         "source": "Waldinger & Schulz, The Good Life 2023",
@@ -895,11 +883,11 @@ export const PROGRAM_FR = [
         "time": "Quotidien",
         "howTo": [
           "Rends-le spécifique et personnel — une action directe pour une personne précise que tu peux voir.",
-          "Exemples : préparer le café d'un(e) collègue, écrire 'j'ai pensé à toi', retenir l'ascenseur, laisser passer la voiture derrière toi.",
+          "Exemples : préparer le café d'un(e) collègue, écrire 'j'ai pensé à toi', retenir l'ascenseur, laisser passer la voiture derrière toi.",
           "Fais varier le destinataire sur la semaine — ne donne pas toujours à la même personne.",
           "Fais-le silencieusement si possible — la gentillesse anonyme active les circuits de récompense plus clairement.",
           "Remarque comment tu te sens dans les 10 minutes qui suivent — c'est la signature dopamine-ocytocine que tu entraînes.",
-          "Une fois l'habitude quotidienne ancrée, choisis un 'grand' acte par mois : don, bénévolat, aide pratique."
+          "Une fois l'habitude quotidienne ancrée, choisis un 'grand' acte par mois : don, bénévolat, aide pratique."
         ],
         "benefit": "Accomplir des actes de gentillesse augmente de façon constante la satisfaction de vie, l'estime de soi et l'humeur. Dunn, Aknin & Norton (Science, 2008) ont démontré que dépenser pour les autres produit plus de bonheur que dépenser la même somme pour soi-même — un effet répliqué dans des pays à niveaux de revenus très différents.",
         "source": "Dunn, Aknin & Norton, Science 2008",
@@ -911,10 +899,10 @@ export const PROGRAM_FR = [
         "micro": "Quelqu'un que tu voulais rappeler depuis un moment",
         "time": "Quotidien",
         "howTo": [
-          "Identifie ton moment de scroll habituel : trajet, pause déjeuner, avant de dormir.",
+          "Identifie ton moment de scroll habituel : trajet, pause déjeuner, avant de dormir.",
           "Prends un de ces créneaux et remplace-le une fois par jour par un appel téléphonique.",
           "Garde une liste tournante de 5 personnes à qui tu dois un appel.",
-          "Phrase d'ouverture : 'Je pensais à toi — tu as 5 minutes ?' fonctionne à 95%.",
+          "Phrase d'ouverture : 'Je pensais à toi — tu as 5 minutes ?' fonctionne à 95%.",
           "5 minutes comptent. Même des appels courts et inattendus produisent des gains de bien-être significatifs.",
           "S'ils ne répondent pas, laisse un message vocal chaleureux — l'habitude, c'est l'acte de tendre la main, pas le décroché."
         ],
@@ -929,10 +917,10 @@ export const PROGRAM_FR = [
         "time": "2 min/jour",
         "howTo": [
           "Choisis une personne dans ta journée. Dis — ou écris — exactement ce que tu apprécies et pourquoi.",
-          "Spécifique, pas générique : 'J'ai apprécié comment tu as géré cette réunion — ton calme m'a permis de rester concentré(e).'",
+          "Spécifique, pas générique : 'J'ai apprécié comment tu as géré cette réunion — ton calme m'a permis de rester concentré(e).'",
           "Le contact visuel amplifie l'effet pour les deux côtés. Fais-le en personne quand tu peux.",
           "Pour les messages écrits, utilise une vraie phrase, pas un emoji.",
-          "Ça fonctionne aussi avec des inconnus : 'Vous avez rendu ça vraiment agréable, merci' à un caissier ou un chauffeur.",
+          "Ça fonctionne aussi avec des inconnus : 'Vous avez rendu ça vraiment agréable, merci' à un caissier ou un chauffeur.",
           "Une fois par semaine, fais-le pour quelqu'un que tu vois trop souvent pour le remercier normalement."
         ],
         "benefit": "Exprimer de la reconnaissance renforce les liens relationnels et active simultanément le système de récompense du donneur aussi fortement que celui du receveur. Contrairement au merci générique, la reconnaissance spécifique qui nomme le comportement et son effet est traitée comme un récit social, s'encode plus profondément et est mémorisée des mois plus tard par les deux parties (GGIA Berkeley).",
@@ -947,7 +935,6 @@ export const PROGRAM_FR = [
     "theme": "Conscience & émerveillement",
     "tagline": "Là où va l’attention, le bien-être suit.",
     "science": "Huit semaines d'entraînement à la pleine conscience ont produit un changement mesurable de matière grise dans l'hippocampe et l'amygdale (Hölzel et al., MGH 2011).",
-    "free": false,
     "habits": [
       {
         "id": "w5h1",
@@ -956,13 +943,13 @@ export const PROGRAM_FR = [
         "time": "10 min/jour",
         "howTo": [
           "Fais-le avant de consulter tes mails ou réseaux sociaux — que ce soit le premier acte intentionnel de la journée.",
-          "Utilise une appli guidée les 2 premières semaines : Headspace, Petit Bambou ou Waking Up.",
+          "Utilise une appli guidée les 2 premières semaines : Headspace, Petit Bambou ou Waking Up.",
           "Assieds-toi confortablement sur une chaise ou au sol, dos droit.",
           "Ferme les yeux, règle un minuteur sur 10 minutes et concentre-toi sur la sensation physique de ta respiration.",
           "Quand ton esprit s'égare (il le fera — ce n'est pas un échec, c'est l'exercice), remarque simplement la pensée et reviens doucement.",
           "Le progrès n'est pas moins de pensées — c'est une récupération plus rapide."
         ],
-        "benefit": "Après 8 semaines de méditation quotidienne, Holzel et al. (Psychiatry Research: Neuroimaging, 2011, Harvard/MGH) ont mesuré des changements cérébraux structurels : augmentation de la densité de matière grise dans le cortex préfrontal et l'hippocampe, et réduction du volume de l'amygdale. Une méta-analyse de 2014 dans JAMA Internal Medicine (47 essais) a trouvé une réduction de 38% des symptômes d'anxiété.",
+        "benefit": "Après 8 semaines de méditation quotidienne, Holzel et al. (Psychiatry Research: Neuroimaging, 2011, Harvard/MGH) ont mesuré des changements cérébraux structurels : augmentation de la densité de matière grise dans le cortex préfrontal et l'hippocampe, et réduction du volume de l'amygdale. Une méta-analyse de 2014 dans JAMA Internal Medicine (47 essais) a trouvé une réduction de 38% des symptômes d'anxiété.",
         "source": "Holzel et al., Psychiatry Research: Neuroimaging 2011",
         "sourceUrl": "https://doi.org/10.1016/j.pscychresns.2010.08.006"
       },
@@ -973,7 +960,7 @@ export const PROGRAM_FR = [
         "time": "20 min/semaine",
         "howTo": [
           "Marche seul(e) — l'émerveillement est plus difficile en conversation et plus facile dans le silence.",
-          "Cherche des choses qui semblent vastes, belles ou complexes : ciel, eau, architecture, arbres.",
+          "Cherche des choses qui semblent vastes, belles ou complexes : ciel, eau, architecture, arbres.",
           "Marche lentement — arrête-toi si quelque chose te touche.",
           "Prends une brève photo d'une chose qui t'a vraiment ému(e) — pas pour partager, mais pour ancrer le souvenir.",
           "20 minutes est la dose minimale efficace selon le protocole de UC Berkeley.",
@@ -991,10 +978,10 @@ export const PROGRAM_FR = [
         "howTo": [
           "Choisis la même heure chaque jour — matin ou soir, pas aléatoire.",
           "Mets ton téléphone dans un tiroir ou une autre pièce.",
-          "Remplace le temps par une activité physique non numérique : lecture, cuisine, marche, journal, instrument, étirements.",
+          "Remplace le temps par une activité physique non numérique : lecture, cuisine, marche, journal, instrument, étirements.",
           "Dis aux personnes qui ont besoin de le savoir que tu es hors ligne de X à Y.",
           "Commence par 30 minutes si 60 semble impossible, mais engage-toi sur le même créneau chaque jour.",
-          "Remarque ce qui émerge dans le silence — un léger inconfort en semaine 1 est normal ; le vrai soulagement arrive en semaine 2."
+          "Remarque ce qui émerge dans le silence — un léger inconfort en semaine 1 est normal ; le vrai soulagement arrive en semaine 2."
         ],
         "benefit": "Des périodes de détox numérique planifiées et prévisibles réduisent mesurément la charge cognitive, l'anxiété et la pression de disponibilité. Newport (Deep Work, 2016) et Kushlev & Dunn (2015) montrent tous deux que la frontière prévisible compte plus que la durée totale. Une fenêtre de 60 minutes est aussi le minimum pour entrer en focus profond, associé aux niveaux de bien-être subjectif les plus élevés au travail.",
         "source": "Newport, Deep Work 2016 / Kushlev & Dunn 2015",
@@ -1009,11 +996,11 @@ export const PROGRAM_FR = [
           "Trouve l'espace vert le plus proche — un parc, un jardin, un bord de rivière ou un chemin forestier.",
           "Laisse les écouteurs de côté au moins une fois par semaine.",
           "Assieds-toi ou marche lentement — la dose-réponse plafonne à 120 minutes par semaine.",
-          "Temps nuageux ou froid ? Ça compte quand même.",
-          "Pas de parc à proximité ? Même 5 à 10 minutes parmi des arbres de rue produit une réduction mesurable du cortisol.",
+          "Temps nuageux ou froid ? Ça compte quand même.",
+          "Pas de parc à proximité ? Même 5 à 10 minutes parmi des arbres de rue produit une réduction mesurable du cortisol.",
           "Combine avec la marche de l'émerveillement si possible."
         ],
-        "benefit": "Une grande étude de Hunter et al. (Frontiers in Psychology, 2019) a confirmé que passer 20+ minutes dans des environnements naturels réduit mesurément le cortisol salivaire — un marqueur direct du stress physiologique. La relation dose-réponse culmine à environ 120 minutes par semaine. Même les parcs urbains produisent l'effet : les facteurs clés sont la complexité visuelle, le son naturel réduit et l'opportunité de mouvement non dirigé.",
+        "benefit": "Une grande étude de Hunter et al. (Frontiers in Psychology, 2019) a confirmé que passer 20+ minutes dans des environnements naturels réduit mesurément le cortisol salivaire — un marqueur direct du stress physiologique. La relation dose-réponse culmine à environ 120 minutes par semaine. Même les parcs urbains produisent l'effet : les facteurs clés sont la complexité visuelle, le son naturel réduit et l'opportunité de mouvement non dirigé.",
         "source": "Hunter et al., Frontiers in Psychology 2019",
         "sourceUrl": "https://doi.org/10.3389/fpsyg.2019.00722"
       }
@@ -1024,20 +1011,19 @@ export const PROGRAM_FR = [
     "title": "Mouvement et résilience",
     "theme": "Fondation physique",
     "tagline": "Ton corps est ton outil de régulation émotionnelle le plus ancien.",
-    "science": "Une analyse du Lancet Psychiatry portant sur 1,2 million d'adultes a montré 43 % de mauvais jours de santé mentale en moins chez les personnes actives.",
-    "free": false,
+    "science": "Une analyse du Lancet Psychiatry portant sur 1,2 million d'adultes a montré 43 % de mauvais jours de santé mentale en moins chez les personnes actives.",
     "habits": [
       {
         "id": "w6h1",
-        "title": "Exercice aérobique 3 fois cette semaine",
+        "title": "Exercice aérobique 3 fois par semaine",
         "micro": "20–30 min à intensité conversationnelle",
         "time": "3×20 min",
         "howTo": [
-          "Choisis n'importe quelle activité aérobique que tu peux réellement faire 3 fois cette semaine.",
-          "Intensité cible : le 'test de la conversation' — tu peux dire une phrase entière mais tu ne choisirais pas de chanter.",
+          "Choisis n'importe quelle activité aérobique que tu peux réellement faire 3 fois par semaine.",
+          "Intensité cible : le 'test de la conversation' — tu peux dire une phrase entière mais tu ne choisirais pas de chanter.",
           "Programme les 3 séances dans ton agenda maintenant, comme des rendez-vous fixes.",
-          "Rater une séance ne casse pas la série — fais simplement la suivante.",
-          "Pas de salle nécessaire : un jogging dehors, un vélo au travail ou une nage comptent.",
+          "Rater une séance n'annule rien — fais simplement la suivante.",
+          "Pas de salle nécessaire : un jogging dehors, un vélo au travail ou une nage comptent.",
           "Si tu ressens de la résistance, réduis l'objectif à 15 minutes plutôt que de sauter."
         ],
         "benefit": "Chekroud et al. (The Lancet Psychiatry, 2018), analysant 1,2 million d'adultes, ont trouvé que les personnes qui faisaient de l'exercice avaient 43% moins de mauvaises journées de santé mentale par mois. L'exercice augmente le BDNF, réduit l'inflammation systémique, améliore la qualité du sommeil et rivalise avec les antidépresseurs pour la dépression légère à modérée.",
@@ -1053,9 +1039,9 @@ export const PROGRAM_FR = [
           "Finis ta douche chaude normale exactement comme d'habitude.",
           "Tourne la température au froid (aussi froid que possible) pendant les 30 dernières secondes.",
           "Respire lentement et régulièrement — l'envie de haleter passe en 5 à 10 secondes si tu contrôles l'expiration.",
-          "Ne retiens pas ta respiration — garde un rythme lent : inspire par le nez, expire par la bouche.",
+          "Ne retiens pas ta respiration — garde un rythme lent : inspire par le nez, expire par la bouche.",
           "Augmente la durée de 15 secondes par semaine jusqu'à atteindre 2 à 3 minutes.",
-          "La constance prime sur l'intensité : 30 secondes quotidiennes surpassent 3 minutes deux fois par semaine pour les effets sur l'humeur."
+          "La constance prime sur l'intensité : 30 secondes quotidiennes surpassent 3 minutes deux fois par semaine pour les effets sur l'humeur."
         ],
         "benefit": "L'immersion en eau froide augmente aiguement la noradrénaline plasmatique de 200 à 300% et la dopamine jusqu'à 250% — des effets qui durent 3 à 4 heures. Shevchuk (Medical Hypotheses, 2008) a proposé l'eau froide comme traitement à faible coût de la dépression. Buijze et al. (PLOS ONE, 2016) ont constaté qu'une habitude de douche froide sur 30 jours réduisait significativement les jours de maladie et la fatigue.",
         "source": "Shevchuk, Medical Hypotheses 2008",
@@ -1067,12 +1053,12 @@ export const PROGRAM_FR = [
         "micro": "Bureau, table de nuit ou plan de travail — un seul",
         "time": "30 min une fois",
         "howTo": [
-          "Choisis une surface précise — pas une pièce, pas un étage : un bureau, une table de nuit, un plan de travail.",
+          "Choisis une surface précise — pas une pièce, pas un étage : un bureau, une table de nuit, un plan de travail.",
           "Retire tout de la surface. Nettoie-la. Puis remets uniquement ce qui appartient vraiment là et est utilisé chaque jour.",
-          "Applique la règle des 3 boîtes pour tout ce que tu as retiré : garder, donner, jeter.",
-          "Établis une règle : une fois cette surface dégagée, elle fonctionne en mode 1 entrée pour 1 sortie.",
+          "Applique la règle des 3 boîtes pour tout ce que tu as retiré : garder, donner, jeter.",
+          "Établis une règle : une fois cette surface dégagée, elle fonctionne en mode 1 entrée pour 1 sortie.",
           "Prends une photo avant/après et garde-la dans ton téléphone.",
-          "N'étends pas à d'autres surfaces cette semaine — une surface faite complètement vaut mieux que cinq commencées."
+          "N'étends pas à d'autres surfaces pour l'instant — une surface faite complètement vaut mieux que cinq commencées."
         ],
         "benefit": "Le désordre crée une charge cognitive de fond persistante. McMains & Kastner (Journal of Neuroscience, 2011, Princeton) ont montré que des stimuli visuels concurrents suppriment activement l'activité neuronale dans les régions responsables de la concentration. Réduire le désordre visible a des effets mesurables sur le cortisol, l'attention soutenue et la fatigue décisionnelle.",
         "source": "McMains & Kastner, J. Neuroscience 2011",
@@ -1103,16 +1089,15 @@ export const PROGRAM_FR = [
     "theme": "Boussole intérieure",
     "tagline": "Te traiter comme tu traiterais un ami n'est pas une faiblesse — c'est le meilleur prédicteur de résilience.",
     "science": "Les travaux de Kristin Neff montrent que l'auto-compassion prédit la résilience émotionnelle mieux que l'estime de soi, et sans sa fragilité.",
-    "free": false,
     "habits": [
       {
         "id": "w7h1",
         "title": "Pratique d'auto-compassion — 5 min/jour",
-        "micro": "Que dirais-je à un(e) ami(e) dans cette situation ? Dis-le-toi.",
+        "micro": "Que dirais-je à un(e) ami(e) dans cette situation ? Dis-le-toi.",
         "time": "5 min/jour",
         "howTo": [
           "Quand tu remarques des pensées autocritiques, fais une pause et écris exactement ce que tu te dis.",
-          "Puis écris : 'Que dirais-je à un(e) proche qui me dirait exactement ça ?' — sois aussi chaleureux(se) que tu le serais vraiment.",
+          "Puis écris : 'Que dirais-je à un(e) proche qui me dirait exactement ça ?' — sois aussi chaleureux(se) que tu le serais vraiment.",
           "Lis ta réponse compatissante à voix haute, ou dis-la intérieurement en posant doucement une main sur ta poitrine.",
           "Le geste physique n'est pas optionnel — il active le système de soin (ocytocine) et change la sensation de ce que tu lis.",
           "Fais-le 5 minutes par jour — ou chaque fois qu'une voix autocritique dure apparaît.",
@@ -1128,11 +1113,11 @@ export const PROGRAM_FR = [
         "micro": "Pas un objectif. Un moment, une personne, un pourquoi.",
         "time": "2 min/jour",
         "howTo": [
-          "Demande-toi chaque matin, par écrit ou dans ta tête : 'Quelle est une chose que je pourrais faire aujourd'hui qui rendrait la journée valable ?'",
+          "Demande-toi chaque matin, par écrit ou dans ta tête : 'Quelle est une chose que je pourrais faire aujourd'hui qui rendrait la journée valable ?'",
           "Ça ne doit pas être grand — une conversation, une tâche faite avec soin, un moment de beauté.",
           "Écris-le dans un journal ou des notes de téléphone pour avoir une trace de l'intention.",
           "En fin de journée, note si c'est arrivé et — si non — pourquoi. C'est de la data, pas un échec.",
-          "Sur 7 jours, regarde en arrière ta liste. Quels types de choses apparaissent répétitivement ? Ce sont tes signaux de sens.",
+          "Sur 7 jours, regarde en arrière ta liste. Quels types de choses apparaissent répétitivement ? Ce sont tes signaux de sens.",
           "Utilise ça pour commencer à concevoir plus délibérément ces moments dans ta semaine."
         ],
         "benefit": "Fredrickson et al. (PNAS, 2013) ont distingué le bien-être eudaimonique (sens, but, contribution) du bien-être hédonique (plaisir, confort) et ont trouvé que l'eudaimonie est un meilleur prédicteur de la longévité et de la fonction immunitaire que le bonheur hédonique seul. Les personnes qui identifient et agissent régulièrement vers un sens montrent une plus grande résilience au stress et une récupération plus rapide.",
@@ -1146,7 +1131,7 @@ export const PROGRAM_FR = [
         "time": "60 min/semaine",
         "howTo": [
           "Choisis une activité qui demande toute ton attention et correspond à ton niveau de compétence actuel — légèrement stimulante, mais pas écrasante.",
-          "Exemples : cuisiner une recette complexe, jouer d'un instrument, dessiner, menuiserie, jardinage, écriture.",
+          "Exemples : cuisiner une recette complexe, jouer d'un instrument, dessiner, menuiserie, jardinage, écriture.",
           "Bloque 60 minutes et retire toutes les notifications.",
           "Lance le minuteur. Les 15 à 20 premières minutes semblent souvent résistantes — c'est normal. Continue sans vérifier ton téléphone.",
           "Si la tâche est trop facile, augmente la difficulté. Si elle semble écrasante, décompose-la en étapes.",
@@ -1159,15 +1144,15 @@ export const PROGRAM_FR = [
       {
         "id": "w7h4",
         "title": "Écris ta belle vie en 3 phrases",
-        "micro": "Pas des objectifs. Comment ressemble et se sent un bon jour, une bonne année, une belle vie ?",
+        "micro": "Pas des objectifs. Comment ressemble et se sent un bon jour, une bonne année, une belle vie ?",
         "time": "10 min une fois",
         "howTo": [
           "Trouve 15 minutes calmes seul(e) avec un stylo et une feuille blanche.",
-          "Écris ces trois amorces de phrases et complète-les honnêtement : 'Un bon jour pour moi c'est...', 'Une bonne année implique...', 'Une belle vie signifie...'",
+          "Écris ces trois amorces de phrases et complète-les honnêtement : 'Un bon jour pour moi c'est...', 'Une bonne année implique...', 'Une belle vie signifie...'",
           "Concentre-toi entièrement sur les sensations et les expériences — pas les réalisations, le revenu ou les possessions.",
           "N'édite pas — écris les premières réponses honnêtes qui viennent.",
-          "Garde la page quelque part de visible : collée à un miroir, dans ton portefeuille ou en fond d'écran.",
-          "Reviens-y quand une décision est difficile — demande-toi : 'quelle option m'en rapproche ?'"
+          "Garde la page quelque part de visible : collée à un miroir, dans ton portefeuille ou en fond d'écran.",
+          "Reviens-y quand une décision est difficile — demande-toi : 'quelle option m'en rapproche ?'"
         ],
         "benefit": "La clarification des valeurs active le cortex préfrontal médial (le réseau auto-référentiel du cerveau) et est associée à une prise de décision de meilleure qualité et moins de regrets dans les études de suivi (Lyubomirsky, The How of Happiness, 2008). Quand les valeurs sont implicites et non examinées, les décisions sont pilotées par l'habitude, la pression sociale ou le confort à court terme. Quand elles sont écrites et visibles, elles deviennent un filtre.",
         "source": "Lyubomirsky, The How of Happiness 2008",
@@ -1180,19 +1165,18 @@ export const PROGRAM_FR = [
     "title": "Intégration et élan",
     "theme": "Ta pile permanente",
     "tagline": "Les habitudes n'ont pas besoin de discipline — elles ont besoin d'identité. Tu choisis les cinq que tu gardes.",
-    "science": "Les recherches de BJ Fogg à Stanford : les habitudes durent grâce à la réduction de friction et à la célébration, jamais grâce à la seule motivation.",
-    "free": false,
+    "science": "Les recherches de BJ Fogg à Stanford : les habitudes durent grâce à la réduction de friction et à la célébration, jamais grâce à la seule motivation.",
     "habits": [
       {
         "id": "w8h1",
-        "title": "Révise ta pile d'habitudes sur 8 semaines",
-        "micro": "Lesquelles ont eu le plus grand impact ? Garde celles-là comme non-négociables.",
+        "title": "Révise ta pile d'habitudes",
+        "micro": "Lesquelles ont eu le plus grand impact ? Garde celles-là comme non-négociables.",
         "time": "20 min une fois",
         "howTo": [
           "Prends 20 minutes — idéalement le même jour chaque semaine pour ta 'révision hebdomadaire'.",
-          "Parcours le programme semaine par semaine. Pour chaque habitude, note-la de 1 à 5 : combien a-t-elle changé ce que tu ressens ?",
+          "Parcours le programme palier par palier. Pour chaque habitude, note-la de 1 à 5 : combien a-t-elle changé ce que tu ressens ?",
           "Identifie les 5 habitudes avec le plus d'impact personnel. Ce sont tes non-négociables.",
-          "Pour les autres : garde si agréable, modifie si presque fonctionnel, supprime entièrement si vraiment incompatible avec ta vie.",
+          "Pour les autres : garde si agréable, modifie si presque fonctionnel, supprime entièrement si vraiment incompatible avec ta vie.",
           "Écris tes 5 non-négociables finaux sur une carte et mets-la quelque part que tu vois chaque matin.",
           "Programme un bilan à 3 mois dans ton agenda."
         ],
@@ -1208,7 +1192,7 @@ export const PROGRAM_FR = [
         "howTo": [
           "Ouvre ton agenda maintenant et trouve une date dans les 28 prochains jours.",
           "Réserve un rassemblement social — pas 'on devrait se voir' mais un événement précis avec une heure et un lieu.",
-          "Ça peut être petit : un dîner, une promenade, un musée, un film. La taille n'a pas d'importance — l'engagement oui.",
+          "Ça peut être petit : un dîner, une promenade, un musée, un film. La taille n'a pas d'importance — l'engagement oui.",
           "Envoie l'invitation ou le message avant de fermer cet écran.",
           "Ajoute un rappel mensuel récurrent pour que ça devienne une structure mensuelle.",
           "Une fois par mois, fais-le avec quelqu'un hors de ton cercle habituel."
@@ -1223,10 +1207,10 @@ export const PROGRAM_FR = [
         "micro": "Tes non-négociables, tes valeurs, tes trois ancres",
         "time": "30 min une fois",
         "howTo": [
-          "Section 1 : Mes 5 habitudes quotidiennes non-négociables (depuis la révision de la semaine 8).",
-          "Section 2 : Mes valeurs en 3 mots (depuis les phrases de belle vie de la semaine 7).",
-          "Section 3 : Ce que je fais quand je suis en difficulté — ancre d'adaptation : 'Quand je remarque que je suis hors piste, je commence toujours par : respirer, marcher, appeler quelqu'un.'",
-          "Section 4 (optionnelle) : Mes signaux d'alerte — les pensées ou comportements spécifiques qui apparaissent en premier quand je me détériore.",
+          "Section 1 : Mes 5 habitudes quotidiennes non-négociables (depuis la révision du palier 8).",
+          "Section 2 : Mes valeurs en 3 mots (depuis les phrases de belle vie du palier 7).",
+          "Section 3 : Ce que je fais quand je suis en difficulté — ancre d'adaptation : 'Quand je remarque que je suis hors piste, je commence toujours par : respirer, marcher, appeler quelqu'un.'",
+          "Section 4 (optionnelle) : Mes signaux d'alerte — les pensées ou comportements spécifiques qui apparaissent en premier quand je me détériore.",
           "Imprime ou écris à la main. Rends-le physique.",
           "Donne une copie à quelqu'un qui te connaît bien."
         ],
@@ -1240,14 +1224,14 @@ export const PROGRAM_FR = [
         "micro": "Note ce qui a changé. Dis-le à quelqu'un. Marque le moment.",
         "time": "10 min",
         "howTo": [
-          "Écris 3 choses spécifiques qui sont genuinement différentes chez toi par rapport à il y a 8 semaines.",
+          "Écris 3 choses spécifiques qui sont vraiment différentes chez toi par rapport à tes débuts.",
           "Dis à une personne dont l'opinion compte pour toi ce que tu as accompli, pourquoi c'était difficile et ce que ça signifie pour toi.",
           "Fais quelque chose qui ressemble à une vraie récompense — un repas que tu aimes, une expérience que tu reportes.",
-          "Programme un rappel dans 3 mois : 'Révise mon OS de bien-être et choisis les 8 prochaines semaines.'",
+          "Programme un rappel dans 3 mois : 'Révise mon OS de bien-être et choisis mes prochaines habitudes.'",
           "Prends une photo ou écris une phrase qui capture ce moment et pourquoi il comptait.",
           "Le programme ne s'arrête pas ici — il redémarre. Tu sais maintenant quels leviers te font bouger. Actionne-les."
         ],
-        "benefit": "La célébration est l'outil le plus sous-utilisé et le plus important mécanistiquement dans la formation d'habitudes, selon BJ Fogg (Tiny Habits, Stanford, 2019). Suivre immédiatement un comportement accompli d'une émotion positive genuinement vécue crée une marque neurologique — un signal dopamine qui encode 'ce comportement fait partie de mon identité'.",
+        "benefit": "La célébration est l'outil le plus sous-utilisé et le plus important mécanistiquement dans la formation d'habitudes, selon BJ Fogg (Tiny Habits, Stanford, 2019). Suivre immédiatement un comportement accompli d'une émotion positive vraiment vécue crée une marque neurologique — un signal dopamine qui encode 'ce comportement fait partie de mon identité'.",
         "source": "Fogg, Tiny Habits — Stanford 2019",
         "sourceUrl": "https://tinyhabits.com"
       }
@@ -1258,9 +1242,9 @@ export const PROGRAM_FR = [
 export const programFor = (lang) => (lang === 'fr' ? PROGRAM_FR : PROGRAM);
 
 export const habitById = (lang, id) => {
-  for (const w of programFor(lang)) {
-    const h = w.habits.find((x) => x.id === id);
-    if (h) return { habit: h, week: w };
+  for (const tier of programFor(lang)) {
+    const habit = tier.habits.find((x) => x.id === id);
+    if (habit) return { habit, tier };
   }
   return null;
 };

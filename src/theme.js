@@ -1,58 +1,59 @@
-// Grove design tokens — Sage primary on Sand paper.
+// Morning tokens: clear sky, ink blue text, one sun.
 // Emitted as CSS custom properties on the app root so every inline style can
 // use var(--color-…) and the whole tree stays re-themable from this one object.
+// Blue carries text and actions. Yellow is only ever a fill, with ink on top.
 
 export const color = {
-  bg: '#e8d9bd',
-  surface: '#dbc8a4',
-  text: '#201e1d',
+  bg: '#f3f9fe',
+  surface: '#e3f1fc',
+  text: '#10243a',
 
-  // primary — sage
-  accent: '#7a8a5e',
-  accent100: '#f0fae1',
-  accent200: '#e1eecc',
-  accent300: '#ccdbb2',
-  accent400: '#aebf92',
-  accent500: '#8fa073',
-  accent600: '#728157',
-  accent700: '#56633f',
-  accent800: '#3d472b',
-  accent900: '#272e1b',
+  // primary: sky, deep enough at the base for white text
+  accent: '#0b62b8',
+  accent100: '#eaf5fe',
+  accent200: '#cfe8fb',
+  accent300: '#a6d3f6',
+  accent400: '#68b0ea',
+  accent500: '#358bd8',
+  accent600: '#0b62b8',
+  accent700: '#0a549e',
+  accent800: '#0a4178',
+  accent900: '#0b2d52',
 
-  // second voice — terracotta
-  accent2: '#c67139',
-  accent2_100: '#fff2eb',
-  accent2_200: '#ffe1d0',
-  accent2_300: '#ffc6a5',
-  accent2_400: '#f6a06b',
-  accent2_500: '#d67f48',
-  accent2_600: '#b2622d',
-  accent2_700: '#8c491a',
-  accent2_800: '#643312',
-  accent2_900: '#402310',
+  // second voice: sun, fills only up to 500
+  accent2: '#ffca3a',
+  accent2_100: '#fff6da',
+  accent2_200: '#ffeaae',
+  accent2_300: '#ffdf85',
+  accent2_400: '#ffd45e',
+  accent2_500: '#ffca3a',
+  accent2_600: '#a87400',
+  accent2_700: '#7a5300',
+  accent2_800: '#583c00',
+  accent2_900: '#3b2800',
 
-  n100: '#f5eee1',
-  n200: '#e6dcc7',
-  n300: '#dcd3c4',
-  n400: '#c0b6a5',
-  n500: '#a19786',
-  n600: '#82796a',
-  n700: '#645c50',
-  n800: '#474238',
-  n900: '#2e2b25',
+  n100: '#ffffff',
+  n200: '#e4edf5',
+  n300: '#cddbe8',
+  n400: '#7d92a8',
+  n500: '#667c93',
+  n600: '#506479',
+  n700: '#3c4f64',
+  n800: '#26384c',
+  n900: '#14263a',
 };
 
 export const font = {
-  heading: '"Caprasimo", system-ui, sans-serif', // weight 400 only, never below ~18px
-  body: '"Figtree", system-ui, sans-serif',
+  heading: '"Onest", system-ui, sans-serif',
+  body: '"Onest", system-ui, sans-serif',
 };
 
 export const space = { 1: '4.4px', 2: '8.8px', 3: '13.2px', 4: '17.6px', 6: '26.4px', 8: '35.2px' };
-export const radius = { sm: '8px', md: '16px', lg: '28px', pill: '999px' };
+export const radius = { sm: '8px', md: '12px', lg: '20px' };
 export const shadow = {
-  sm: '0 1px 2px rgba(46,43,37,.14)',
-  md: '0 3px 10px rgba(46,43,37,.16)',
-  lg: '0 12px 32px rgba(46,43,37,.22)',
+  sm: '0 1px 2px rgba(16,60,110,.10)',
+  md: '0 3px 10px rgba(16,60,110,.12)',
+  lg: '0 12px 32px rgba(16,60,110,.16)',
 };
 
 export const cssVars = {
@@ -109,41 +110,4 @@ export const cssVars = {
   '--shadow-sm': shadow.sm,
   '--shadow-md': shadow.md,
   '--shadow-lg': shadow.lg,
-};
-
-// Shared inline-style helpers — the three shapes that repeat everywhere.
-export const pillFilled = {
-  border: 'none',
-  background: 'var(--color-accent)',
-  color: 'var(--color-neutral-100)',
-  borderRadius: '999px',
-  padding: '14px 26px',
-  fontSize: 15,
-  fontWeight: 700,
-  fontFamily: 'inherit',
-  textDecoration: 'none',
-  cursor: 'pointer',
-  display: 'inline-block',
-};
-
-export const pillOutline = {
-  border: '1.5px solid var(--color-neutral-400)',
-  background: 'transparent',
-  color: 'var(--color-neutral-800)',
-  borderRadius: '999px',
-  padding: '14px 24px',
-  fontSize: 15,
-  fontWeight: 600,
-  fontFamily: 'inherit',
-  textDecoration: 'none',
-  cursor: 'pointer',
-  display: 'inline-block',
-};
-
-export const kicker = {
-  fontSize: 13,
-  letterSpacing: '0.06em',
-  textTransform: 'uppercase',
-  fontWeight: 600,
-  color: 'var(--color-accent-700)',
 };
