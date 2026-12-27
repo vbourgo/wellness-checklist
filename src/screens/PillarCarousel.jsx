@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, plainList } from '../app/ui.jsx';
 import { ChevronLeft, ChevronRight } from '../components/Icons.jsx';
 import PillarArt from '../components/PillarArt.jsx';
+import { useMedia } from '../lib/useMedia.js';
 import { pillarVars } from '../theme.js';
 import { GUTTER, page, sectionTitle } from './webUi.js';
 
@@ -26,6 +27,7 @@ const round = (off) => ({
 // The buttons and arrow keys only move it one card at a time.
 export default function PillarCarousel({ t, program, navigate }) {
   const tc = t.carousel;
+  const phone = useMedia('(max-width: 600px)'); // a thumb needs no buttons
   const track = useRef(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
@@ -62,14 +64,16 @@ export default function PillarCarousel({ t, program, navigate }) {
         <h2 id="program-title" style={sectionTitle}>
           {tc.title}
         </h2>
-        <div style={{ display: 'flex', gap: 10, flex: 'none' }}>
-          <button type="button" className="press" onClick={() => move(-1)} aria-disabled={edge.start} aria-label={tc.previous} style={round(edge.start)}>
-            <ChevronLeft size={20} />
-          </button>
-          <button type="button" className="press" onClick={() => move(1)} aria-disabled={edge.end} aria-label={tc.next} style={round(edge.end)}>
-            <ChevronRight size={20} />
-          </button>
-        </div>
+        {!phone && (
+          <div style={{ display: 'flex', gap: 10, flex: 'none' }}>
+            <button type="button" className="press" onClick={() => move(-1)} aria-disabled={edge.start} aria-label={tc.previous} style={round(edge.start)}>
+              <ChevronLeft size={20} />
+            </button>
+            <button type="button" className="press" onClick={() => move(1)} aria-disabled={edge.end} aria-label={tc.next} style={round(edge.end)}>
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        )}
       </div>
 
       <div
