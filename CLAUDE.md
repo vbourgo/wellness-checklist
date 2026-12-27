@@ -8,25 +8,25 @@ sur des variables CSS issues de `src/theme.js`.
 
 ```
 src/
-  App.jsx            racine : thème, langue, routes par hash
+  App.jsx            racine : thème, langue, routes par hash, position de défilement
   config.js          SUPPORT_URL (lien de don ; vide = aucun lien affiché)
-  theme.js           tokens « Matin clair » (bleu ciel, soleil) → variables CSS
-  index.css          fond global + @font-face auto-hébergés
-  data/program.js    8 paliers × 4 habitudes (en + fr), sources et DOI
+  theme.js           tokens neutres → variables CSS, et les 8 couleurs de piliers (`pillarVars`)
+  index.css          fond global, police, survols et animations
+  data/program.js    8 piliers × 4 habitudes (en + fr), sources et liens
   data/copy.js       textes d'interface (en/fr) + questions affichées sur les fiches
   data/pages.js      contenu Blog / FAQ (en + fr)
   lib/store.js       état + localStorage (clé `tinywell.v2`, reprise de `tinywell.grove.v1`)
   lib/useMedia.js    media queries
-  screens/           Landing, Blog, Faq, SiteChrome (nav + footer), webUi
-  app/               TinyApp (coquille), MyList, Tiers, Settings, HabitDetail, HabitRow, BreathTimer, ui
-  components/Icons.jsx  glyphes Lucide inlinés
-public/fonts/        Onest (woff2, licence OFL)
+  screens/           Landing, PillarCarousel, Blog, Faq, SiteChrome (nav + footer), webUi
+  app/               TinyApp (coquille), Programme, Pillar, HabitRow, HabitDetail, BreathTimer, Settings, ui
+  components/        Icons (glyphes Lucide inlinés), PillarArt (8 illustrations SVG)
+public/fonts/        Onest (woff2, licence OFL), hors appareils Apple
 ```
 
-Routes (juste le hash) : `` (accueil), `#/blog`, `#/faq`, `#/app/<list|tiers|settings>`,
-puis un numéro de palier ou un id d'habitude : `#/app/tiers/3`, `#/app/list/w2h2`.
-Une route inconnue renvoie à l'accueil. `navigate('', 'program')` revient à
-l'accueil puis scrolle.
+Routes (juste le hash) : `` (accueil), `#/blog`, `#/faq`, `#/app/<programme|reglages>`,
+puis un numéro de pilier ou un id d'habitude : `#/app/programme/3`, `#/app/programme/w2h2`.
+Les anciennes adresses (`list`, `tiers`, `settings`) sont redirigées. Une route inconnue
+renvoie à l'accueil. `navigate('', 'program')` revient à l'accueil puis scrolle.
 
 ## Commandes
 
@@ -44,10 +44,12 @@ npm run preview
   (les icônes Lucide sont inlinées plutôt qu'installées).
 - Règles du produit :
   - **aucun calendrier** : ni jour, ni semaine, ni série, ni rappel ;
-  - **tout est ouvert** : aucun palier n'est verrouillé, rien n'est payant ;
+  - **tout est ouvert** : aucun pilier n'est verrouillé, rien n'est payant ;
   - une coche est **définitive** (« adoptée ») jusqu'à ce qu'on la décoche ;
-  - quatre coches valident un palier, sans rien ajouter automatiquement ;
-  - retirer une habitude de sa liste ne la décoche pas.
-- Les ids `w3h2` signifient palier 3, habitude 2. Ne pas les renommer : la progression enregistrée s'en sert.
+  - quatre coches valident un pilier ;
+  - **pas de liste personnelle** : on part toujours du programme ;
+  - les piliers sont de même importance : ne pas afficher leur numéro ni suggérer un ordre.
+- Les ids `w3h2` signifient pilier 3, habitude 2. Ne pas les renommer : la progression enregistrée s'en sert.
 - Ne promettre que ce que l'app fait : pas de faux avis ni de formulaire qui n'envoie rien.
-- Contraste : le jaune ne sert qu'en aplat, avec du texte foncé. Texte courant 16 px, jamais moins de 14 px.
+- Sources : ne pas faire dire à une étude plus qu'elle ne dit ; écrire les limites sur la fiche.
+- Contraste : texte sur fond teinté en `--p-ink`, aplats et coches en `--p-solid`. Texte courant 16 px, jamais moins de 14 px.

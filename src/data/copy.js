@@ -4,8 +4,7 @@ const en = {
   code: 'en',
   nav: {
     label: 'Site',
-    programme: 'The levels',
-    science: 'The science',
+    programme: 'Programme',
     blog: 'Blog',
     faq: 'FAQ',
     start: 'Open the app',
@@ -14,80 +13,38 @@ const en = {
   hero: {
     l1: 'So small',
     l2: "you can't say no.",
-    sub: 'Thirty-two tiny habits in eight levels. Everything is open: build your own list, tick what has become yours, move at your own pace.',
+    sub: 'Thirty-two tiny habits in eight pillars. Start wherever you like.',
     cta: 'Open the app',
-    ctaAlt: 'See the eight levels',
-    levelLink: (n, title) => `Level ${n}: ${title}`,
   },
   stats: [
-    { n: '32', label: 'tiny habits, in 8 levels of 4' },
+    { n: '32', label: 'tiny habits, in 8 pillars of 4' },
     { n: '80 years', label: 'of Harvard data on adult life' },
     { n: '43%', label: 'fewer poor mental health days among people who exercise' },
     { n: 'Free', label: 'no account, no card' },
   ],
-  programme: {
-    h2: 'Eight levels, all open',
-    sub: 'Each level has one purpose and four habits. Follow the order or start wherever you like.',
-    level: (n) => `Level ${n}`,
-    add: 'Open this level in the app',
-  },
-  mechanics: [
-    { h: 'Your list, not ours', p: 'It starts with the four habits of level 1. Add, remove and swap until it looks like you.' },
-    { h: 'A tick that stays', p: 'You tick a habit when it has become yours. No daily reset, no streak to break.' },
-    { h: 'Four ticks, one level', p: 'When its four habits are ticked, a level is complete. The next one was open all along.' },
-  ],
-  science: {
-    h2: 'Every habit names its source',
-    p: 'Open a habit to read why it works in plain language, how to do it step by step, and where the idea comes from. Most sources are published studies; some are books by researchers.',
-    sourcesLabel: 'Four of the studies',
-  },
-  closing: {
-    h2: 'Start with one.',
-    p: 'Your progress stays on this device. Nothing to sign up for.',
+  carousel: {
+    title: 'Eight pillars. No set order.',
+    previous: 'Previous pillars',
+    next: 'Next pillars',
   },
   footer: 'tinywell is not a medical product and does not replace professional advice.',
   app: {
     back: 'Back to the site',
     nav: 'App sections',
     language: 'Language',
-    tabs: { list: 'My list', tiers: 'Levels', settings: 'Settings' },
-    level: (n) => `Level ${n}`,
-    levelDone: 'Complete',
-    levelCount: (n) => `${n} of 4`,
-    levelAria: (n, title, count) => `Level ${n}, ${title}: ${count} of 4 habits adopted`,
-    list: {
-      headline: (left) => (left === 1 ? 'One habit to adopt' : `${left} habits to adopt`),
-      headlineDone: 'Everything on your list is adopted',
-      headlineEmpty: 'Your list is empty',
-      hint: 'Tick a habit when it has become yours.',
-      hintDone: 'Pick what comes next from the levels, in any order.',
-      hintEmpty: 'Choose habits from the eight levels to fill it.',
-      adopted: 'Adopted',
-      add: 'Add a habit',
-      browse: 'Browse the levels',
-      levels: (n) => (n === 0 ? 'Eight levels' : n === 1 ? '1 level complete out of 8' : `${n} levels complete out of 8`),
-    },
-    tiers: {
-      title: 'The eight levels',
-      hint: 'Everything is open, in any order. Four ticks complete a level.',
-      addAll: 'Add all four to my list',
-      allIn: 'All four are on your list',
-      addOne: (h) => `Add to my list: ${h}`,
-      removeOne: (h) => `Remove from my list: ${h}`,
-      add: 'Add',
-      inList: 'On my list',
-    },
+    tabs: { programme: 'Programme', reglages: 'Settings' },
+    done: 'Complete',
+    count: (n) => `${n} of 4`,
+    pillarsDone: (n) => (n === 0 ? 'Eight pillars, all open.' : `${n} of 8 pillars complete.`),
+    hint: 'Tick a habit when it has become yours. Four ticks complete a pillar.',
     habit: {
       tick: (h) => `Adopted: ${h}`,
       adopt: 'I have adopted it',
       adopted: 'Adopted',
       undo: 'Untick',
-      add: 'Add to my list',
-      remove: 'Remove from my list',
       why: 'Why it works',
       how: 'How to do it',
       source: 'Source',
-      question: 'A common question',
       breadcrumb: 'Breadcrumb',
     },
     breath: {
@@ -105,15 +62,15 @@ const en = {
     settings: {
       title: 'Settings',
       progress: 'Your progress',
-      adoptedCount: (n) => `${n} of 32 habits adopted`,
+      adoptedCount: (n) => `${n} of 32 habits adopted.`,
       exportRow: 'Export my progress',
       exportNote: 'CSV file, opens in Excel or Google Sheets',
       exportBtn: 'Download',
-      csv: ['Level', 'Habit', 'Adopted', 'yes', 'no'],
+      csv: ['Pillar', 'Habit', 'Adopted', 'yes', 'no'],
       reset: 'Start over',
-      resetNote: 'Unticks everything and returns to the level 1 list',
+      resetNote: 'Unticks every habit',
       resetBtn: 'Start over',
-      resetConfirm: 'Untick everything and go back to the starting list? This cannot be undone.',
+      resetConfirm: 'Untick every habit? This cannot be undone.',
       support: 'Support tinywell',
       supportNote: 'The app is free. A donation helps keep it that way.',
       supportBtn: 'Make a donation',
@@ -126,8 +83,7 @@ const fr = {
   code: 'fr',
   nav: {
     label: 'Site',
-    programme: 'Les paliers',
-    science: 'La science',
+    programme: 'Programme',
     blog: 'Blog',
     faq: 'FAQ',
     start: "Ouvrir l'app",
@@ -136,80 +92,39 @@ const fr = {
   hero: {
     l1: 'Si petit',
     l2: 'que tu ne peux pas refuser.',
-    sub: 'Trente-deux micro-habitudes en huit paliers. Tout est ouvert : compose ta liste, coche ce qui est devenu tien, avance à ton rythme.',
+    sub: 'Trente-deux micro-habitudes en huit piliers. Commence où tu veux.',
     cta: "Ouvrir l'app",
-    ctaAlt: 'Voir les huit paliers',
-    levelLink: (n, title) => `Palier ${n} : ${title}`,
   },
   stats: [
-    { n: '32', label: 'micro-habitudes, en 8 paliers de 4' },
+    { n: '32', label: 'micro-habitudes, en 8 piliers de 4' },
     { n: '80 ans', label: 'de données de Harvard sur la vie adulte' },
     { n: '43 %', label: "de mauvais jours de santé mentale en moins chez les personnes qui font de l'exercice" },
     { n: 'Gratuit', label: 'sans compte ni carte bancaire' },
   ],
-  programme: {
-    h2: 'Huit paliers, tous ouverts',
-    sub: "Chaque palier a un objectif et quatre habitudes. Suis l'ordre ou commence où tu veux.",
-    level: (n) => `Palier ${n}`,
-    add: "Ouvrir ce palier dans l'app",
-  },
-  mechanics: [
-    { h: 'Ta liste, pas la nôtre', p: "Elle commence avec les quatre habitudes du palier 1. Ajoute, retire, échange, jusqu'à ce qu'elle te ressemble." },
-    { h: 'Une coche qui reste', p: "Tu coches une habitude quand elle est devenue la tienne. Rien ne s'efface le lendemain, aucune série à briser." },
-    { h: 'Quatre coches, un palier', p: 'Quand ses quatre habitudes sont cochées, le palier est validé. Le suivant était déjà ouvert.' },
-  ],
-  science: {
-    h2: 'Chaque habitude cite sa source',
-    p: "Ouvre une habitude pour lire pourquoi elle marche, en langage clair, comment t'y prendre pas à pas, et d'où vient l'idée. La plupart des sources sont des études publiées ; quelques-unes sont des livres de chercheurs.",
-    sourcesLabel: 'Quatre des études',
-  },
-  closing: {
-    h2: 'Commence par une seule.',
-    p: "Ta progression reste sur cet appareil. Aucune inscription.",
+  carousel: {
+    title: 'Huit piliers. Aucun ordre imposé.',
+    previous: 'Piliers précédents',
+    next: 'Piliers suivants',
   },
   footer: 'tinywell n’est pas un produit médical et ne remplace pas l’avis d’un professionnel.',
   app: {
     back: 'Retour au site',
     nav: "Rubriques de l'app",
     language: 'Langue',
-    tabs: { list: 'Ma liste', tiers: 'Paliers', settings: 'Réglages' },
-    level: (n) => `Palier ${n}`,
-    levelDone: 'Validé',
-    levelCount: (n) => `${n} sur 4`,
-    levelAria: (n, title, count) => `Palier ${n}, ${title} : ${count} habitudes adoptées sur 4`,
-    list: {
-      headline: (left) => (left === 1 ? 'Une habitude à adopter' : `${left} habitudes à adopter`),
-      headlineDone: 'Toute ta liste est adoptée',
-      headlineEmpty: 'Ta liste est vide',
-      hint: 'Coche une habitude quand elle est devenue la tienne.',
-      hintDone: "Choisis la suite dans les paliers, dans l'ordre que tu veux.",
-      hintEmpty: 'Choisis des habitudes dans les huit paliers pour la remplir.',
-      adopted: 'Adoptées',
-      add: 'Ajouter une habitude',
-      browse: 'Parcourir les paliers',
-      levels: (n) => (n === 0 ? 'Huit paliers' : n === 1 ? '1 palier validé sur 8' : `${n} paliers validés sur 8`),
-    },
-    tiers: {
-      title: 'Les huit paliers',
-      hint: "Tout est ouvert, dans l'ordre que tu veux. Quatre coches valident un palier.",
-      addAll: 'Ajouter les quatre à ma liste',
-      allIn: 'Les quatre sont dans ta liste',
-      addOne: (h) => `Ajouter à ma liste : ${h}`,
-      removeOne: (h) => `Retirer de ma liste : ${h}`,
-      add: 'Ajouter',
-      inList: 'Dans ma liste',
-    },
+    tabs: { programme: 'Programme', reglages: 'Réglages' },
+    done: 'Validé',
+    count: (n) => `${n} sur 4`,
+    pillarsDone: (n) =>
+      n === 0 ? 'Huit piliers, tous ouverts.' : n === 1 ? '1 pilier validé sur 8.' : `${n} piliers validés sur 8.`,
+    hint: 'Coche une habitude quand elle est devenue la tienne. Quatre coches valident un pilier.',
     habit: {
       tick: (h) => `Adoptée : ${h}`,
       adopt: "Je l'ai adoptée",
       adopted: 'Adoptée',
       undo: 'Décocher',
-      add: 'Ajouter à ma liste',
-      remove: 'Retirer de ma liste',
       why: 'Pourquoi ça marche',
       how: 'Comment faire',
       source: 'Source',
-      question: 'Une question fréquente',
       breadcrumb: "Fil d'Ariane",
     },
     breath: {
@@ -227,15 +142,15 @@ const fr = {
     settings: {
       title: 'Réglages',
       progress: 'Ta progression',
-      adoptedCount: (n) => (n < 2 ? `${n} habitude adoptée sur 32` : `${n} habitudes adoptées sur 32`),
+      adoptedCount: (n) => (n < 2 ? `${n} habitude adoptée sur 32.` : `${n} habitudes adoptées sur 32.`),
       exportRow: 'Exporter ma progression',
       exportNote: "Fichier CSV, s'ouvre dans Excel ou Google Sheets",
       exportBtn: 'Télécharger',
-      csv: ['Palier', 'Habitude', 'Adoptée', 'oui', 'non'],
+      csv: ['Pilier', 'Habitude', 'Adoptée', 'oui', 'non'],
       reset: 'Repartir de zéro',
-      resetNote: 'Décoche tout et revient à la liste du palier 1',
+      resetNote: 'Décoche toutes les habitudes',
       resetBtn: 'Repartir de zéro',
-      resetConfirm: 'Tout décocher et revenir à la liste de départ ? Cette action est définitive.',
+      resetConfirm: 'Décocher toutes les habitudes ? Cette action est définitive.',
       support: 'Soutenir tinywell',
       supportNote: "L'app est gratuite. Un don aide à ce qu'elle le reste.",
       supportBtn: 'Faire un don',
@@ -247,42 +162,34 @@ const fr = {
 export const COPY = { en, fr };
 export const useCopy = (lang) => COPY[lang] || COPY.en;
 
-// Four papers the landing links to directly. Real DOIs: they must stay live.
-export const SOURCES = [
-  { label: 'Brown & Gerbarg, <i>J Altern Complement Med</i>, 2005', href: 'https://doi.org/10.1089/acm.2005.11.189' },
-  { label: 'Lally et al., <i>Eur J Soc Psychol</i>, 2010', href: 'https://doi.org/10.1002/ejsp.674' },
-  { label: 'Leproult & Van Cauter, <i>Sleep</i>, 2010', href: 'https://doi.org/10.1093/sleep/33.5.645' },
-  { label: 'Seligman et al., <i>Am Psychol</i>, 2005', href: 'https://doi.org/10.1037/0003-066X.60.5.410' },
-];
-
 // Questions shown on the habit they are about, keyed by habit id.
 export const QUESTIONS = {
-  en: {
-    w1h1: {
-      q: 'Does it work through a window?',
-      a: 'Weakly. Outdoor light on an overcast day is still 10–50× brighter than a lit room, and glass cuts a large part of that. Leproult & Van Cauter (Sleep, 2010) measured the circadian effect outdoors, so step outside if you can, and give it 15–20 minutes when it is grey.',
+  "en": {
+    "w1h1": {
+      "q": "Does it work through a window?",
+      "a": "Less well. Outdoor light on an overcast day is still far brighter than a lit room, and glass takes away part of it. If you cannot go out, sit right next to an open window, and stay a little longer when it is grey."
     },
-    w2h4: {
-      q: 'Does it have to be 20 minutes?',
-      a: 'Not strictly. Twenty is where the Lancet Psychiatry data (Chekroud, 2018) shows returns start to plateau per minute spent. Ten minutes still helps: the duration is a target, not a threshold.',
+    "w2h4": {
+      "q": "Does it have to be 20 minutes?",
+      "a": "No. In the study by Paluch et al. (2022), the biggest gap was between people who walked very little and those who walked a bit more. Ten minutes already counts: the duration is a target, not a threshold."
     },
-    w6h2: {
-      q: 'How do I start if I hate the cold?',
-      a: 'Keep the shower warm and make only the last 30 seconds cold. Shevchuk (Medical Hypotheses, 2008) describes the noradrenaline response, and it does not require immersion. Thirty seconds every day beats a heroic three minutes once a week.',
-    },
+    "w6h2": {
+      "q": "How do I start if I hate the cold?",
+      "a": "Keep your shower warm and make only the last few seconds cold. In the trial by Buijze et al. (2016), 30 seconds did as well as 90, so there is no need to push yourself. And if you still hate it, choose another habit."
+    }
   },
-  fr: {
-    w1h1: {
-      q: 'Est-ce que ça marche à travers une fenêtre ?',
-      a: "Faiblement. Dehors, même par temps couvert, la lumière est 10 à 50 fois plus intense que dans une pièce éclairée, et le vitrage en coupe une grande part. Leproult & Van Cauter (Sleep, 2010) ont mesuré l'effet circadien en extérieur : sors si tu peux, et compte 15 à 20 minutes quand c'est gris.",
+  "fr": {
+    "w1h1": {
+      "q": "Est-ce que ça marche à travers une fenêtre ?",
+      "a": "Moins bien. Dehors, même par temps couvert, la lumière est bien plus intense que dans une pièce éclairée, et le vitrage en retire une partie. Si tu ne peux pas sortir, installe-toi tout près d'une fenêtre ouverte, et reste un peu plus longtemps quand c'est gris."
     },
-    w2h4: {
-      q: 'Est-ce que ça doit durer 20 minutes ?',
-      a: "Pas strictement. Vingt minutes, c'est là où les données du Lancet Psychiatry (Chekroud, 2018) montrent que le rendement par minute commence à plafonner. Dix minutes comptent déjà : la durée est une cible, pas un seuil.",
+    "w2h4": {
+      "q": "Est-ce que ça doit durer 20 minutes ?",
+      "a": "Non. Dans l'étude de Paluch et al. (2022), le plus grand écart se trouvait entre les personnes qui marchaient très peu et celles qui marchaient un peu plus. Dix minutes comptent déjà : la durée est une cible, pas un seuil."
     },
-    w6h2: {
-      q: 'Comment commencer si je déteste le froid ?',
-      a: "Garde la douche chaude et ne passe au froid que les 30 dernières secondes. Shevchuk (Medical Hypotheses, 2008) décrit la réponse noradrénergique, et elle ne demande pas d'immersion. Trente secondes tous les jours valent mieux que trois minutes héroïques une fois par semaine.",
-    },
-  },
+    "w6h2": {
+      "q": "Comment commencer si je déteste le froid ?",
+      "a": "Garde ta douche chaude et ne passe au froid que les dernières secondes. Dans l'essai de Buijze et al. (2016), 30 secondes faisaient aussi bien que 90 : inutile de te forcer. Et si tu détestes toujours ça, choisis une autre habitude."
+    }
+  }
 };

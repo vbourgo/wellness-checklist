@@ -1,14 +1,13 @@
-import { useId } from 'react';
 import { Check } from '../components/Icons.jsx';
 
 const button = {
-  borderRadius: 'var(--radius-md)',
+  borderRadius: 999,
   minHeight: 46,
-  padding: '10px 20px',
-  fontSize: 16,
+  padding: '11px 22px',
+  border: 'none',
+  fontSize: 17,
   fontWeight: 600,
   lineHeight: 1.25,
-  fontFamily: 'inherit',
   cursor: 'pointer',
   textDecoration: 'none',
   display: 'inline-flex',
@@ -17,40 +16,41 @@ const button = {
   gap: 8,
 };
 
-export const filled = {
-  ...button,
-  border: '1.5px solid var(--color-accent)',
-  background: 'var(--color-accent)',
-  color: 'var(--color-neutral-100)',
-};
+export const filled = { ...button, background: 'var(--blue)', color: '#fff' };
+export const quiet = { ...button, background: 'var(--fill)', color: 'var(--text)' };
 
-export const ghost = {
-  ...button,
-  border: '1.5px solid var(--color-neutral-400)',
-  background: 'transparent',
-  color: 'var(--color-text)',
-};
+export const largeTitle = { fontSize: 'clamp(34px, 4.6vw, 48px)', fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em', margin: 0 };
+export const muted = { fontSize: 17, lineHeight: 1.5, color: 'var(--muted)', margin: 0 };
+export const plainList = { listStyle: 'none', margin: 0, padding: 0 };
+export const card = { background: 'var(--card)', borderRadius: 'var(--r-md)' };
 
-// 28px mark inside a 46px target, so it is easy to hit with a thumb.
+// A real link, so it can be opened in a new tab, that moves inside the app.
+export function Link({ to, go, children, ...props }) {
+  return (
+    <a
+      href={`#/${to}`}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        go(to);
+      }}
+      {...props}
+    >
+      {children}
+    </a>
+  );
+}
+
+// 28px mark inside a 48px target, so it is easy to hit with a thumb.
 export function CheckBox({ done, onClick, label }) {
   return (
     <button
       type="button"
+      className="press"
       onClick={onClick}
       aria-pressed={done}
       aria-label={label}
-      style={{
-        width: 46,
-        height: 46,
-        flex: 'none',
-        display: 'grid',
-        placeItems: 'center',
-        padding: 0,
-        border: 'none',
-        background: 'transparent',
-        cursor: 'pointer',
-        borderRadius: 'var(--radius-md)',
-      }}
+      style={{ width: 48, height: 48, flex: 'none', display: 'grid', placeItems: 'center', padding: 0, border: 'none', background: 'transparent', cursor: 'pointer', borderRadius: 999 }}
     >
       <span
         style={{
@@ -59,10 +59,10 @@ export function CheckBox({ done, onClick, label }) {
           borderRadius: 999,
           display: 'grid',
           placeItems: 'center',
-          color: 'var(--color-text)',
-          background: done ? 'var(--color-accent-2)' : 'var(--color-neutral-100)',
-          border: `2.5px solid ${done ? 'var(--color-accent-2)' : 'var(--color-neutral-400)'}`,
-          transition: 'background 160ms ease, border-color 160ms ease',
+          color: '#fff',
+          background: done ? 'var(--p-solid)' : 'transparent',
+          border: `2px solid ${done ? 'var(--p-solid)' : 'var(--ring)'}`,
+          transition: 'background 200ms ease, border-color 200ms ease',
         }}
       >
         {done && <Check size={15} />}
@@ -71,44 +71,33 @@ export function CheckBox({ done, onClick, label }) {
   );
 }
 
-// A level's progress: the sun rises by a quarter with each adopted habit and
-// fills the whole sky once the four are ticked.
-export function TierSun({ count, size = 40 }) {
-  const id = useId();
+// A pillar's progress: a quarter turn per adopted habit, a full disc at four.
+export function PillarRing({ count, size = 30 }) {
   const done = count >= 4;
+  const length = 2 * Math.PI * 12;
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true" style={{ display: 'block', flex: 'none' }}>
-      <defs>
-        <clipPath id={id}>
-          <circle cx="20" cy="20" r="20" />
-        </clipPath>
-      </defs>
-      <g clipPath={`url(#${id})`}>
-        <rect width="40" height="40" fill="var(--color-accent-200)" />
-        <circle
-          cx="20"
-          r={done ? 20 : 13}
-          fill="var(--color-accent-2)"
-          style={{ cy: done ? 20 : 53 - count * 10, transition: 'cy 420ms ease-out, r 420ms ease-out' }}
-        />
-      </g>
-      {done && (
-        <path
-          d="M28 14.5 17.5 25l-5-5"
-          fill="none"
-          stroke="var(--color-text)"
-          strokeWidth="3.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      )}
+    <svg width={size} height={size} viewBox="0 0 30 30" aria-hidden="true" style={{ display: 'block', flex: 'none' }}>
+      <circle cx="15" cy="15" r="12" fill={done ? 'var(--p-solid)' : 'none'} stroke="var(--p-solid)" strokeOpacity={done ? 1 : 0.22} strokeWidth="4" />
+      <circle
+        cx="15"
+        cy="15"
+        r="12"
+        fill="none"
+        stroke="var(--p-solid)"
+        strokeWidth="4"
+        strokeLinecap="round"
+        transform="rotate(-90 15 15)"
+        style={{ strokeDasharray: length, strokeDashoffset: length * (1 - count / 4), opacity: count ? 1 : 0, transition: 'stroke-dashoffset 420ms ease' }}
+      />
+      {done && <path d="m10 15.4 3.4 3.4 6.8-7" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />}
     </svg>
   );
 }
 
+// Segmented control.
 export function LangSwitch({ lang, setLang, label }) {
   return (
-    <div role="group" aria-label={label} style={{ display: 'flex', gap: 2 }}>
+    <div role="group" aria-label={label} style={{ display: 'flex', padding: 3, borderRadius: 999, background: 'var(--fill)', flex: 'none' }}>
       {['fr', 'en'].map((l) => {
         const active = lang === l;
         return (
@@ -120,14 +109,17 @@ export function LangSwitch({ lang, setLang, label }) {
             aria-label={l === 'fr' ? 'Français' : 'English'}
             style={{
               minWidth: 42,
-              minHeight: 42,
+              minHeight: 36,
+              padding: '0 10px',
               border: 'none',
-              borderRadius: 'var(--radius-md)',
-              background: active ? 'var(--color-accent-200)' : 'transparent',
-              color: active ? 'var(--color-accent-800)' : 'var(--color-neutral-800)',
+              borderRadius: 999,
+              background: active ? 'var(--card)' : 'transparent',
+              boxShadow: active ? '0 1px 3px rgba(0,0,0,.14)' : 'none',
+              color: active ? 'var(--text)' : 'var(--muted)',
               fontSize: 15,
-              fontWeight: active ? 700 : 500,
+              fontWeight: 600,
               cursor: 'pointer',
+              transition: 'background 200ms ease',
             }}
           >
             {l.toUpperCase()}

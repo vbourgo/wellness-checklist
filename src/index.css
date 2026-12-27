@@ -1,7 +1,7 @@
 /* Global ground. Everything else is inline styles on the token vars. */
 
-/* Self-hosted so the app renders identically offline and asks nothing of a
-   third party. Onest is variable, 100 to 900 (SIL Open Font License). */
+/* Apple devices use their own system font. Everyone else gets Onest,
+   self-hosted so the app asks nothing of a third party. Onest is variable, 100 to 900 (SIL Open Font License). */
 @font-face {
   font-family: 'Onest';
   font-style: normal;
@@ -26,32 +26,29 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #f3f9fe;
-  color: #10243a;
-  font-family: 'Onest', system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.55;
+  background: #ffffff;
+  color: #1d1d1f;
+  font-family: -apple-system, BlinkMacSystemFont, 'Onest', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
   text-wrap: pretty;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--color-accent-700);
-}
-a:hover {
-  color: var(--color-accent-800);
+  color: var(--blue-ink);
 }
 
 button {
   font-family: inherit;
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1,
@@ -61,30 +58,56 @@ h3 {
 }
 
 /* A focused heading only marks where a new screen starts. */
-h2[tabindex]:focus {
+[tabindex='-1']:focus {
   outline: none;
 }
 
-.row {
-  background: transparent;
-}
-.row:hover {
-  background: var(--color-accent-100);
-}
-
 :focus-visible {
-  outline: 2px solid var(--color-accent-700);
-  outline-offset: 2px;
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }
 
-::selection {
-  background: #ffdf85;
+/* Hover, press and blur cannot be written inline. */
+.press {
+  transition: transform 200ms ease, filter 200ms ease, opacity 200ms ease;
+}
+.press:active {
+  transform: scale(0.98);
+}
+.row {
+  transition: background 160ms ease;
+}
+.bar {
+  background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.track {
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.enter {
+  animation: enter 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--ground);
+  }
+  .press:hover {
+    filter: brightness(0.97);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

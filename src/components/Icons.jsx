@@ -24,4 +24,4 @@ const glyph = (paths) =>
 export const Check = glyph(['M20 6 9 17l-5-5']);
 export const ChevronRight = glyph(['m9 18 6-6-6-6']);
 export const ChevronDown = glyph(['m6 9 6 6 6-6']);
-export const Plus = glyph(['M5 12h14', 'M12 5v14']);
+export const ChevronLeft = glyph(['m15 18-6-6 6-6']);

@@ -1,45 +1,38 @@
+import { habitById } from '../data/program.js';
 import { pagesFor } from '../data/pages.js';
+import { Link, card } from '../app/ui.jsx';
+import { pillarVars } from '../theme.js';
 import { SiteFooter, SiteNav } from './SiteChrome.jsx';
-import { lead, page, pageTitle } from './webUi.js';
+import { lead, narrow, pageTitle } from './webUi.js';
 
-export default function Blog({ t, lang, setLang, navigate, onEnterApp }) {
+export default function Blog({ t, lang, setLang, navigate }) {
   const b = pagesFor(lang).blog;
 
   return (
-    <div>
-      <div style={page}>
-        <SiteNav t={t} lang={lang} setLang={setLang} route="blog" navigate={navigate} onEnterApp={onEnterApp} />
-        <main>
-          <header style={{ padding: 'clamp(36px,5vw,64px) 0 44px' }}>
-            <h1 style={pageTitle}>{b.title}</h1>
-            <p style={lead}>{b.sub}</p>
-          </header>
+    <div style={{ background: 'var(--ground)', minHeight: '100dvh' }}>
+      <SiteNav t={t} lang={lang} setLang={setLang} route="blog" navigate={navigate} />
+      <main style={{ ...narrow, paddingTop: 'clamp(40px, 6vw, 76px)', paddingBottom: 56 }}>
+        <h1 style={pageTitle}>{b.title}</h1>
+        <p style={{ ...lead, margin: '16px 0 40px' }}>{b.sub}</p>
 
-          {b.posts.map((post, i) => (
-            <article key={post.id} style={{ borderTop: '1.5px solid var(--color-neutral-300)', padding: '32px 0 36px' }}>
-              <h2
-                style={{
-                  fontWeight: 700,
-                  fontSize: i === 0 ? 'clamp(26px,3vw,38px)' : 'clamp(22px,2.2vw,28px)',
-                  lineHeight: 1.18,
-                  letterSpacing: '-0.02em',
-                  margin: '0 0 12px',
-                  maxWidth: '30ch',
-                }}
-              >
-                {post.title}
-              </h2>
-              <p style={{ fontSize: 17, lineHeight: 1.65, margin: 0, maxWidth: '66ch' }}>{post.excerpt}</p>
-              <p style={{ fontSize: 15, color: 'var(--color-neutral-700)', margin: '12px 0 0' }}>{post.author}</p>
-              <p style={{ fontSize: 16, lineHeight: 1.6, margin: '18px 0 0', maxWidth: '66ch' }}>
-                <strong>{b.related}</strong>
-                <br />
-                <a href={`#/app/tiers/${post.habitId}`}>{post.related}</a>
+        {b.posts.map((post) => {
+          const { habit, pillar } = habitById(lang, post.habitId);
+          return (
+            <article key={post.habitId} style={{ ...card, ...pillarVars(pillar.n), borderRadius: 24, padding: 'clamp(24px, 4vw, 40px)', marginBottom: 18 }}>
+              <p style={{ fontSize: 16, fontWeight: 600, color: 'var(--p-ink)', margin: '0 0 8px' }}>{pillar.title}</p>
+              <h2 style={{ fontWeight: 700, fontSize: 'clamp(24px, 2.8vw, 32px)', lineHeight: 1.15, letterSpacing: '-0.025em', margin: '0 0 14px' }}>{post.title}</h2>
+              <p style={{ lineHeight: 1.6, margin: 0 }}>{post.excerpt}</p>
+              <p style={{ fontSize: 15, color: 'var(--muted)', margin: '12px 0 20px' }}>{post.author}</p>
+              <p style={{ margin: 0 }}>
+                {b.related}{' '}
+                <Link to={`app/programme/${habit.id}`} go={navigate}>
+                  {habit.title}
+                </Link>
               </p>
             </article>
-          ))}
-        </main>
-      </div>
+          );
+        })}
+      </main>
       <SiteFooter t={t} navigate={navigate} />
     </div>
   );

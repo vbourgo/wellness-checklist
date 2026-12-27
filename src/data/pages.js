@@ -5,45 +5,37 @@ const PAGES = {
     "blog": {
       "title": "Research, translated.",
       "sub": "The research behind the habits, written for humans, not academics.",
-      "related": "Related habit",
+      "related": "Related habit:",
       "posts": [
         {
-          "id": 1,
-          "title": "The 80-Year Study That Proved Relationships Beat Everything Else",
-          "excerpt": "When Harvard researchers followed 724 men from 1938 to the end of their lives, they found that the quality of relationships at age 50 predicted health and happiness at 80 better than cholesterol levels, income or IQ.",
-          "author": "Waldinger & Schulz, The Good Life, 2023",
-          "related": "Level 4, Social Vitality: one deep conversation daily, the direct application of the Harvard Good Life findings.",
-          "habitId": "w4h1"
+          "habitId": "w4h1",
+          "title": "The study that has asked what makes a good life since 1938",
+          "excerpt": "Harvard has followed 724 men since 1938, then their families. Those most satisfied with their relationships at 50 were the healthiest at 80, and that said more about their future health than their cholesterol did. The participants were all white American men, so not everything carries over to everyone.",
+          "author": "Waldinger & Schulz, The Good Life, 2023"
         },
         {
-          "id": 2,
-          "title": "Why a Gratitude Letter Is the Highest-Return 20 Minutes of Your Week",
-          "excerpt": "In Seligman's 2005 landmark study, the gratitude letter produced the largest and most durable increase in wellbeing of all positive psychology interventions tested — larger than meditation, larger than goal-setting.",
-          "author": "Seligman et al., American Psychologist 2005",
-          "related": "Level 3, Gratitude Architecture: write one gratitude letter, following the Seligman protocol step by step.",
-          "habitId": "w3h2"
+          "habitId": "w3h2",
+          "title": "A thank-you letter, and what it really does",
+          "excerpt": "In 2005, Seligman's team compared several short exercises. Delivering a letter of thanks in person gave the biggest lift in happiness, but it faded sooner than that of noting three good things each evening. A later replication also saw happiness rise, though no more than with the comparison exercise.",
+          "author": "Seligman et al., American Psychologist, 2005"
         },
         {
-          "id": 3,
-          "title": "Your Brain on Exercise: Why 20 Minutes Rivals Antidepressants",
-          "excerpt": "A 2018 Lancet Psychiatry analysis of 1.2 million Americans found that people who exercised had 43% fewer bad mental health days per month — a stronger effect than socioeconomic factors.",
-          "author": "Chekroud et al., The Lancet Psychiatry 2018",
-          "related": "Level 6, Movement & Resilience: aerobic exercise 3x per week, designed around the Lancet dosage findings.",
-          "habitId": "w6h1"
+          "habitId": "w6h1",
+          "title": "Exercise and mood: what 1.2 million adults say",
+          "excerpt": "Among 1.2 million American adults, those who exercised reported 43% fewer days of poor mental health in a month. The link was strongest around 45 minutes, three to five times a week. It is a link, not proof: feeling well also makes it easier to get moving.",
+          "author": "Chekroud et al., The Lancet Psychiatry, 2018"
         },
         {
-          "id": 4,
-          "title": "The Free Habit That Resets Your Entire Biology in 10 Minutes",
-          "excerpt": "Morning light exposure within 30 minutes of waking activates melanopsin-containing retinal cells, triggering a cortisol pulse that sets your circadian clock for the next 24 hours.",
-          "author": "Huberman Lab / Leproult & Van Cauter, Sleep 2010",
-          "related": "Level 1, Circadian Foundations: morning light in the first 30 minutes, at zero cost.",
-          "habitId": "w1h1"
+          "habitId": "w1h1",
+          "title": "Morning light, for falling asleep more easily at night",
+          "excerpt": "For a week, 109 office workers wore a light sensor. Those who got the most light in the morning fell asleep faster at night, especially in winter. It is one of the few habits that costs nothing and starts with a step outside.",
+          "author": "Figueiro et al., Sleep Health, 2017"
         }
       ]
     },
     "faq": {
       "title": "Frequently asked questions",
-      "sub": "Everything you need to know about tinywell: how the levels work, where the science comes from and what happens to your data.",
+      "sub": "How the pillars work, where the science comes from and what happens to your data.",
       "categories": [
         {
           "id": "program",
@@ -51,15 +43,15 @@ const PAGES = {
           "faqs": [
             {
               "q": "What is tinywell and how does it work?",
-              "a": "tinywell gathers 32 tiny habits, behaviours so small they need almost no motivation, into 8 levels of 4. Your list starts with level 1, and you add or remove whatever you like. When a habit has become yours, you tick it. Once the four habits of a level are ticked, the level is complete."
+              "a": "tinywell gathers 32 tiny habits into 8 pillars of 4. You open the pillar that appeals to you, read a habit and try it. When it has become yours, you tick it. Once the four habits of a pillar are ticked, the pillar is complete."
             },
             {
               "q": "How much time do the habits take?",
-              "a": "Most habits take 2 to 15 minutes, spread across the day rather than in one block. Many replace something you already do, such as scrolling or commuting. You decide how many habits are on your list, so you decide how much time it takes."
+              "a": "Most habits take 2 to 15 minutes, spread across the day rather than in one block. Many replace something you already do, such as scrolling or commuting. You choose how many you take on, so you choose how much time it takes."
             },
             {
-              "q": "Can I go at my own pace, or skip ahead?",
-              "a": "Yes. There is no calendar and no deadline, and all 8 levels are open from the start, in any order. One piece of advice: do not take on too much at once. BJ Fogg's work at Stanford favours a few very small habits, settled one after the other."
+              "q": "Can I go at my own pace, or skip pillars?",
+              "a": "Yes. There is no calendar and no deadline, and the 8 pillars are open from the start, in any order. One piece of advice: do not take on too much at once. BJ Fogg, who studies habits at Stanford, recommends starting very small."
             },
             {
               "q": "What makes tinywell different from other habit-tracking apps?",
@@ -67,7 +59,7 @@ const PAGES = {
             },
             {
               "q": "Do I need any equipment or prior experience?",
-              "a": "None. Every habit in the program is designed to work with what you already have: a bed, a window, a notebook, and 10 minutes. There is no gym, no meditation cushion, and no supplements required. The program is designed for people starting from zero."
+              "a": "Almost none: a notebook, an alarm clock and comfortable shoes are enough. No gym, no meditation cushion, no supplements. The programme is made for people starting from zero."
             }
           ]
         },
@@ -76,16 +68,12 @@ const PAGES = {
           "label": "The science",
           "faqs": [
             {
-              "q": "Is the science behind tinywell genuinely peer-reviewed?",
-              "a": "Mostly. Every habit names its source. Most are studies published in peer-reviewed journals such as Science Advances, The Lancet Psychiatry or PNAS. Others are books or practice guides by researchers, such as BJ Fogg, Sonja Lyubomirsky or the Greater Good Science Center at Berkeley. The source is printed on each habit so you can judge for yourself."
+              "q": "How solid is the science behind tinywell?",
+              "a": "It varies, and each habit says so. Of the 32 sources, 31 are published studies and one is a book. Some studies bring together thousands of people, others only a few dozen. Many show a link without proving a cause. In December 2026 we reviewed every habit: we replaced weak references and removed claims we could not support."
             },
             {
               "q": "What did the Harvard Study of Adult Development find?",
-              "a": "The Harvard Study of Adult Development — the longest-running study of adult life ever conducted, following 724 men and then their families over 80 years — found that the quality of close relationships is the single strongest predictor of health and happiness in later life. It outperformed income, IQ, social class, and even physical health metrics. This is the scientific foundation of level 4, Social Vitality."
-            },
-            {
-              "q": "What is GGIA Berkeley and why does tinywell use its research?",
-              "a": "GGIA stands for the Greater Good in Action lab at UC Berkeley. It is one of the world's leading research centres on gratitude, awe, compassion, and prosocial behaviour. Its gratitude practices — including the gratitude letter and daily specific gratitudes — have been replicated dozens of times and produce effect sizes rivalling CBT for mild depression. Level 3 is built from GGIA's practices."
+              "a": "The study has followed 724 men since 1938, then their families. Those who were most satisfied with their relationships at 50 were the healthiest at 80, and this predicted their health better than their cholesterol did. The original participants were all white American men, which limits how far the results apply."
             },
             {
               "q": "How long does it take to form a new habit?",
@@ -93,7 +81,7 @@ const PAGES = {
             },
             {
               "q": "Can improving tiny daily habits really affect mental health?",
-              "a": "Studies point that way, with limits. A 2018 analysis in The Lancet Psychiatry covering 1.2 million Americans found that people who exercised reported 43% fewer days of poor mental health. That is an association, not proof that exercise alone caused it. Emmons & McCullough (2003) found that regularly noting what you are grateful for improved wellbeing."
+              "a": "Studies point that way, with limits. A 2018 analysis in The Lancet Psychiatry covering 1.2 million American adults found that people who exercised reported 43% fewer days of poor mental health. That is an association, not proof that exercise alone caused it. Trials of mindfulness programmes found a moderate drop in anxiety (Goyal et al., 2014)."
             }
           ]
         },
@@ -103,7 +91,7 @@ const PAGES = {
           "faqs": [
             {
               "q": "How quickly will I see results?",
-              "a": "It varies from person to person and from habit to habit, so we promise no date. As a reference point, Lally et al. (2010) saw habits become automatic after 18 to 254 days, and Hölzel et al. (2011) measured brain changes after 8 weeks of daily meditation. Regularity matters more than intensity."
+              "a": "It varies from person to person and from habit to habit, so we promise no date. As a reference point, Lally et al. (2010) saw habits become automatic after 18 to 254 days. Regularity matters more than intensity."
             },
             {
               "q": "What if I miss a day or stop for a while?",
@@ -125,7 +113,7 @@ const PAGES = {
           "faqs": [
             {
               "q": "How much does tinywell cost?",
-              "a": "Nothing. All 8 levels, all 32 habits and all the sources are open to everyone, with no account and no card."
+              "a": "Nothing. All 8 pillars, all 32 habits and all the sources are open to everyone, with no account and no card."
             },
             {
               "q": "Where is my data kept?",
@@ -135,7 +123,7 @@ const PAGES = {
         }
       ],
       "ctaTitle": "Ready to try one?",
-      "ctaSub": "Your list already holds the four habits of level 1. Keep them, or swap them.",
+      "ctaSub": "Open a pillar, pick a habit, start today.",
       "ctaBtn": "Open the app"
     }
   },
@@ -143,45 +131,37 @@ const PAGES = {
     "blog": {
       "title": "La recherche, traduite.",
       "sub": "La recherche derrière les habitudes, écrite pour tout le monde, pas pour les spécialistes.",
-      "related": "Habitude liée",
+      "related": "Habitude liée :",
       "posts": [
         {
-          "id": 1,
-          "title": "L'étude de 80 ans qui a prouvé que les relations battent tout le reste",
-          "excerpt": "Quand des chercheurs de Harvard ont suivi 724 hommes de 1938 jusqu'à la fin de leur vie, ils ont découvert que la qualité des relations à 50 ans prédisait mieux la santé et le bonheur à 80 ans que le cholestérol, le revenu ou le QI.",
-          "author": "Waldinger & Schulz, The Good Life, 2023",
-          "related": "Palier 4, Vitalité sociale : une vraie conversation chaque jour, l'application directe des conclusions de l'étude Harvard.",
-          "habitId": "w4h1"
+          "habitId": "w4h1",
+          "title": "L'étude qui cherche depuis 1938 ce qui fait une bonne vie",
+          "excerpt": "Depuis 1938, Harvard suit 724 hommes, puis leurs familles. Les plus satisfaits de leurs relations à 50 ans étaient en meilleure santé à 80 ans, et cela en disait plus sur leur santé future que leur cholestérol. Les participants étaient tous des Américains blancs : tout ne vaut donc pas pour tout le monde.",
+          "author": "Waldinger & Schulz, The Good Life, 2023"
         },
         {
-          "id": 2,
-          "title": "Pourquoi une lettre de gratitude est les 20 minutes les plus rentables de ta semaine",
-          "excerpt": "Dans l'étude phare de Seligman en 2005, la lettre de gratitude a produit la plus grande et la plus durable augmentation du bien-être de toutes les interventions testées — plus grande que la méditation et la pleine conscience.",
-          "author": "Seligman et al., American Psychologist 2005",
-          "related": "Palier 3, Architecture de la gratitude : écrire une lettre de gratitude, en suivant pas à pas le protocole de Seligman.",
-          "habitId": "w3h2"
+          "habitId": "w3h2",
+          "title": "Une lettre de remerciement, et ce qu'elle change vraiment",
+          "excerpt": "En 2005, l'équipe de Seligman a comparé plusieurs exercices courts. Remettre en personne une lettre de remerciement donnait le plus grand gain de bonheur, mais il s'estompait plus vite que celui des trois bonnes choses notées chaque soir. Une réplication a aussi vu le bonheur augmenter, mais pas plus qu'avec l'exercice de comparaison.",
+          "author": "Seligman et al., American Psychologist, 2005"
         },
         {
-          "id": 3,
-          "title": "Ton cerveau à l'exercice : pourquoi 20 minutes rivalisent avec les antidépresseurs",
-          "excerpt": "Une analyse Lancet Psychiatry 2018 sur 1,2 million d'Américains a révélé que les personnes qui faisaient de l'exercice avaient 43% de jours de mauvaise santé mentale en moins — un effet plus fort que les facteurs socioéconomiques.",
-          "author": "Chekroud et al., The Lancet Psychiatry 2018",
-          "related": "Palier 6, Mouvement et résilience : de l'exercice aérobique 3 fois par semaine, d'après les dosages de l'étude du Lancet.",
-          "habitId": "w6h1"
+          "habitId": "w6h1",
+          "title": "Exercice et moral : ce que disent 1,2 million d'adultes",
+          "excerpt": "Parmi 1,2 million d'adultes américains, ceux qui faisaient de l'exercice déclaraient 43 % de mauvais jours de santé mentale en moins sur un mois. Le lien était le plus fort autour de 45 minutes, trois à cinq fois par semaine. C'est un lien, pas une preuve : aller bien aide aussi à bouger.",
+          "author": "Chekroud et al., The Lancet Psychiatry, 2018"
         },
         {
-          "id": 4,
-          "title": "L'habitude gratuite qui réinitialise toute ta biologie en 10 minutes",
-          "excerpt": "L'exposition à la lumière matinale dans les 30 minutes suivant le réveil active les cellules rétiniennes contenant de la mélanopsine, déclenchant une impulsion de cortisol qui règle ton horloge circadienne pour les prochaines 24 heures.",
-          "author": "Huberman Lab / Leproult & Van Cauter, Sleep 2010",
-          "related": "Palier 1, Fondations circadiennes : la lumière du matin dans les 30 premières minutes, sans rien dépenser.",
-          "habitId": "w1h1"
+          "habitId": "w1h1",
+          "title": "La lumière du matin, pour mieux s'endormir le soir",
+          "excerpt": "Pendant une semaine, 109 employés de bureau ont porté un capteur de lumière. Ceux qui en recevaient le plus le matin s'endormaient plus vite le soir, surtout en hiver. C'est une des rares habitudes qui ne coûte rien et commence par un pas dehors.",
+          "author": "Figueiro et al., Sleep Health, 2017"
         }
       ]
     },
     "faq": {
       "title": "Questions fréquentes",
-      "sub": "Tout ce que tu dois savoir sur tinywell : le fonctionnement des paliers, l'origine de la science et ce que deviennent tes données.",
+      "sub": "Le fonctionnement des piliers, l'origine de la science et ce que deviennent tes données.",
       "categories": [
         {
           "id": "program",
@@ -189,15 +169,15 @@ const PAGES = {
           "faqs": [
             {
               "q": "Qu'est-ce que tinywell et comment ça fonctionne ?",
-              "a": "tinywell réunit 32 micro-habitudes, des comportements si petits qu'ils ne demandent presque aucune motivation, en 8 paliers de 4. Ta liste commence avec le palier 1, puis tu ajoutes ou retires ce que tu veux. Quand une habitude est devenue la tienne, tu la coches. Quand les quatre habitudes d'un palier sont cochées, le palier est validé."
+              "a": "tinywell réunit 32 micro-habitudes en 8 piliers de 4. Tu ouvres le pilier qui t'attire, tu lis une habitude et tu l'essaies. Quand elle est devenue la tienne, tu la coches. Quand les quatre habitudes d'un pilier sont cochées, le pilier est validé."
             },
             {
               "q": "Combien de temps prennent les habitudes ?",
-              "a": "La plupart des habitudes prennent entre 2 et 15 minutes, réparties sur la journée et non en un seul bloc. Beaucoup remplacent quelque chose que tu fais déjà, comme faire défiler ton téléphone. Tu choisis le nombre d'habitudes de ta liste, donc le temps que tu y passes."
+              "a": "La plupart des habitudes prennent entre 2 et 15 minutes, réparties sur la journée et non en un seul bloc. Beaucoup remplacent quelque chose que tu fais déjà, comme faire défiler ton téléphone. Tu choisis combien tu en prends, donc le temps que tu y passes."
             },
             {
-              "q": "Puis-je aller à mon rythme, ou sauter des paliers ?",
-              "a": "Oui. Il n'y a ni calendrier ni échéance, et les 8 paliers sont ouverts dès le départ, dans l'ordre que tu veux. Un conseil : n'en prends pas trop à la fois. Les travaux de BJ Fogg à Stanford privilégient quelques habitudes minuscules, installées l'une après l'autre."
+              "q": "Puis-je aller à mon rythme, ou sauter des piliers ?",
+              "a": "Oui. Il n'y a ni calendrier ni échéance, et les 8 piliers sont ouverts dès le départ, dans l'ordre que tu veux. Un conseil : n'en prends pas trop à la fois. BJ Fogg, qui étudie les habitudes à Stanford, recommande de commencer tout petit."
             },
             {
               "q": "En quoi tinywell est-il différent des autres apps d'habitudes ?",
@@ -205,7 +185,7 @@ const PAGES = {
             },
             {
               "q": "Ai-je besoin d'équipement particulier ou d'une expérience préalable ?",
-              "a": "Aucun. Chaque habitude du programme est conçue pour fonctionner avec ce que tu as déjà : un lit, une fenêtre, un carnet et 10 minutes. Pas de salle de sport, pas de coussin de méditation, pas de compléments alimentaires. Le programme est conçu pour les personnes qui démarrent de zéro."
+              "a": "Presque rien : un carnet, un réveil et des chaussures confortables suffisent. Pas de salle de sport, pas de coussin de méditation, pas de compléments alimentaires. Le programme est fait pour les personnes qui démarrent de zéro."
             }
           ]
         },
@@ -214,16 +194,12 @@ const PAGES = {
           "label": "La science",
           "faqs": [
             {
-              "q": "La science derrière tinywell est-elle réellement peer-reviewed ?",
-              "a": "En grande partie. Chaque habitude cite sa source. La plupart sont des études publiées dans des revues à comité de lecture, comme Science Advances, The Lancet Psychiatry ou PNAS. D'autres sont des livres ou des guides pratiques de chercheurs, comme BJ Fogg, Sonja Lyubomirsky ou le Greater Good Science Center de Berkeley. La source figure sur chaque fiche, pour que tu juges par toi-même."
+              "q": "La science derrière tinywell est-elle solide ?",
+              "a": "Cela dépend, et chaque fiche le dit. Sur les 32 sources, 31 sont des études publiées et une est un livre. Certaines études réunissent des milliers de personnes, d'autres seulement quelques dizaines. Beaucoup montrent un lien sans prouver une cause. En décembre 2026, nous avons relu chaque fiche : nous avons remplacé les références fragiles et retiré les affirmations que nous ne pouvions pas appuyer."
             },
             {
               "q": "Qu'a révélé l'étude Harvard sur le développement adulte ?",
-              "a": "L'étude Harvard sur le développement adulte — la plus longue étude sur la vie adulte jamais conduite, suivant 724 hommes puis leurs familles sur 80 ans — a montré que la qualité des relations proches est le prédicteur le plus puissant de la santé et du bonheur à un âge avancé. Elle surpasse le revenu, le QI, la classe sociale et même les indicateurs de santé physique. C'est le fondement scientifique du palier 4, Vitalité sociale."
-            },
-            {
-              "q": "Qu'est-ce que le GGIA Berkeley et pourquoi tinywell utilise ses recherches ?",
-              "a": "GGIA signifie Greater Good in Action, le laboratoire de recherche de l'UC Berkeley. C'est l'un des principaux centres mondiaux sur la gratitude, l'émerveillement, la compassion et le comportement prosocial. Ses pratiques de gratitude — dont la lettre de gratitude et les gratitudes quotidiennes spécifiques — ont été répliquées des dizaines de fois et produisent des tailles d'effet comparables à la TCC pour la dépression légère. Le palier 3 s'appuie sur les pratiques du GGIA."
+              "a": "Depuis 1938, l'étude suit 724 hommes, puis leurs familles. Les plus satisfaits de leurs relations à 50 ans étaient en meilleure santé à 80 ans, et cela prédisait mieux leur santé que leur cholestérol. Les premiers participants étaient tous des Américains blancs, ce qui limite la portée des résultats."
             },
             {
               "q": "Combien de temps faut-il pour former une nouvelle habitude ?",
@@ -231,7 +207,7 @@ const PAGES = {
             },
             {
               "q": "De petites habitudes quotidiennes peuvent-elles vraiment améliorer la santé mentale ?",
-              "a": "Les études vont dans ce sens, avec des limites. Une analyse de 2018 dans The Lancet Psychiatry, portant sur 1,2 million d'Américains, montre que les personnes qui font de l'exercice déclarent 43 % de mauvais jours de santé mentale en moins. C'est une association, pas la preuve que l'exercice en est la seule cause. Emmons et McCullough (2003) ont montré que noter régulièrement ses gratitudes améliore le bien-être."
+              "a": "Les études vont dans ce sens, avec des limites. Une analyse de 2018 dans The Lancet Psychiatry, portant sur 1,2 million d'adultes américains, montre que les personnes qui font de l'exercice déclarent 43 % de mauvais jours de santé mentale en moins. C'est une association, pas la preuve que l'exercice en est la seule cause. Des essais sur la pleine conscience ont trouvé une baisse modérée de l'anxiété (Goyal et al., 2014)."
             }
           ]
         },
@@ -241,7 +217,7 @@ const PAGES = {
           "faqs": [
             {
               "q": "À quelle vitesse vais-je voir des résultats ?",
-              "a": "Cela varie selon les personnes et les habitudes, donc nous ne promettons aucune date. Quelques repères : Lally et al. (2010) ont vu des habitudes devenir automatiques après 18 à 254 jours, et Hölzel et al. (2011) ont mesuré des changements dans le cerveau après 8 semaines de méditation quotidienne. La régularité compte plus que l'intensité."
+              "a": "Cela varie selon les personnes et les habitudes, donc nous ne promettons aucune date. Un repère : Lally et al. (2010) ont vu des habitudes devenir automatiques après 18 à 254 jours. La régularité compte plus que l'intensité."
             },
             {
               "q": "Et si je rate un jour, ou si j'arrête un moment ?",
@@ -263,7 +239,7 @@ const PAGES = {
           "faqs": [
             {
               "q": "Combien coûte tinywell ?",
-              "a": "Rien. Les 8 paliers, les 32 habitudes et toutes les sources sont ouverts à tout le monde, sans compte ni carte bancaire."
+              "a": "Rien. Les 8 piliers, les 32 habitudes et toutes les sources sont ouverts à tout le monde, sans compte ni carte bancaire."
             },
             {
               "q": "Où sont gardées mes données ?",
@@ -273,7 +249,7 @@ const PAGES = {
         }
       ],
       "ctaTitle": "Envie d'en essayer une ?",
-      "ctaSub": "Ta liste contient déjà les quatre habitudes du palier 1. Garde-les, ou change-les.",
+      "ctaSub": "Ouvre un pilier, choisis une habitude, commence aujourd'hui.",
       "ctaBtn": "Ouvrir l'app"
     }
   }
