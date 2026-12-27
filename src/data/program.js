@@ -23,7 +23,7 @@ const PROGRAM_EN = [
         ],
         "benefit": "Light is the main signal your body clock uses to tell day from night. Figueiro et al. (Sleep Health, 2017) tracked the light exposure of 109 office workers for a week: those who got the most light in the morning fell asleep faster at night, especially in winter. The study observed people going about their normal days, so it shows a link rather than proof. Going outside matters because even an overcast sky is far brighter than a lit room.",
         "source": "Figueiro et al., Sleep Health 2017",
-        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28526259/"
+        "sourceUrl": "https://doi.org/10.1016/j.sleh.2017.03.005"
       },
       {
         "id": "w1h2",
@@ -626,7 +626,7 @@ const PROGRAM_FR = [
         ],
         "benefit": "La lumière est le principal signal que ton horloge biologique utilise pour distinguer le jour de la nuit. Figueiro et al. (Sleep Health, 2017) ont mesuré pendant une semaine la lumière reçue par 109 employés de bureau : ceux qui en recevaient le plus le matin s'endormaient plus vite le soir, surtout en hiver. L'étude observe des gens dans leur vie normale : elle montre un lien, pas une preuve. Sortir compte, car même un ciel couvert éclaire bien plus qu'une pièce allumée.",
         "source": "Figueiro et al., Sleep Health 2017",
-        "sourceUrl": "https://pubmed.ncbi.nlm.nih.gov/28526259/"
+        "sourceUrl": "https://doi.org/10.1016/j.sleh.2017.03.005"
       },
       {
         "id": "w1h2",
