@@ -92,7 +92,7 @@ export default function TinyApp({ store, t, lang, setLang, path, go }) {
                     {label}
                   </span>
                 ) : (
-                  <Link key={label} to={to} go={go} style={{ ...style, color: 'var(--blue-ink)', textDecoration: 'none', fontWeight: 500 }}>
+                  <Link key={label} to={to} go={go} style={{ ...style, color: 'var(--accent-ink)', textDecoration: 'none', fontWeight: 500 }}>
                     {label}
                   </Link>
                 ),

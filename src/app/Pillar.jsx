@@ -12,7 +12,7 @@ export default function Pillar({ store, t, lang, go, pillar, habit, desktop }) {
   const shown = habit || (desktop ? pillar.habits.find((h) => h.id === fallbackId) : null);
   const count = store.pillarCount(pillar.n);
 
-  const detail = shown && <HabitDetail key={shown.id} store={store} t={t} lang={lang} habit={shown} />;
+  const detail = shown && <HabitDetail key={shown.id} store={store} t={t} lang={lang} habit={shown} art={desktop ? null : pillar.n} />;
   if (!desktop && habit) return detail;
 
   const list = (

@@ -16,7 +16,7 @@ const button = {
   gap: 8,
 };
 
-export const filled = { ...button, background: 'var(--blue)', color: '#fff' };
+export const filled = { ...button, background: 'var(--accent)', color: '#fff' };
 export const quiet = { ...button, background: 'var(--fill)', color: 'var(--text)' };
 
 export const largeTitle = { fontSize: 'clamp(34px, 4.6vw, 48px)', fontWeight: 700, lineHeight: 1.08, letterSpacing: '-0.03em', margin: 0 };

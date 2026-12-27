@@ -51,7 +51,7 @@ export default function BreathTimer({ t }) {
         background: 'var(--p-tint)',
         borderRadius: 20,
         padding: 20,
-        margin: '24px 0 0',
+        margin: 0,
       }}
     >
       <div style={{ width: 96, height: 96, display: 'grid', placeItems: 'center', flex: 'none' }}>

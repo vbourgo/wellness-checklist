@@ -62,7 +62,7 @@ export default function Settings({ store, t, lang, setLang }) {
             onClick={() => {
               if (window.confirm(ts.resetConfirm)) store.resetAll();
             }}
-            style={{ ...quiet, color: '#b3261e' }}
+            style={{ ...quiet, color: '#a01818' }}
           >
             {ts.resetBtn}
           </button>

@@ -31,8 +31,8 @@ html {
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: #1d1d1f;
+  background: #fff6e9;
+  color: #2b1a12;
   font-family: -apple-system, BlinkMacSystemFont, 'Onest', system-ui, sans-serif;
   font-size: 17px;
   line-height: 1.5;
@@ -42,7 +42,7 @@ body {
 }
 
 a {
-  color: var(--blue-ink);
+  color: var(--accent-ink);
 }
 
 button {
@@ -63,7 +63,7 @@ h3 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 

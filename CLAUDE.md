@@ -10,7 +10,7 @@ sur des variables CSS issues de `src/theme.js`.
 src/
   App.jsx            racine : thème, langue, routes par hash, position de défilement
   config.js          SUPPORT_URL (lien de don ; vide = aucun lien affiché)
-  theme.js           tokens neutres → variables CSS, et les 8 couleurs de piliers (`pillarVars`)
+  theme.js           tokens chauds (crème, terre cuite) → variables CSS, et les 8 couleurs de piliers (`pillarVars`)
   index.css          fond global, police, survols et animations
   data/program.js    8 piliers × 4 habitudes (en + fr), sources et liens
   data/copy.js       textes d'interface (en/fr) + questions affichées sur les fiches
@@ -19,7 +19,7 @@ src/
   lib/useMedia.js    media queries
   screens/           Landing, PillarCarousel, Blog, Faq, SiteChrome (nav + footer), webUi
   app/               TinyApp (coquille), Programme, Pillar, HabitRow, HabitDetail, BreathTimer, Settings, ui
-  components/        Icons (glyphes Lucide inlinés), PillarArt (8 illustrations SVG)
+  components/        Icons (glyphes Lucide inlinés), PillarArt (8 illustrations SVG), Sunrise (haut de l'accueil)
 public/fonts/        Onest (woff2, licence OFL), hors appareils Apple
 ```
 
@@ -52,4 +52,5 @@ npm run preview
 - Les ids `w3h2` signifient pilier 3, habitude 2. Ne pas les renommer : la progression enregistrée s'en sert.
 - Ne promettre que ce que l'app fait : pas de faux avis ni de formulaire qui n'envoie rien.
 - Sources : ne pas faire dire à une étude plus qu'elle ne dit ; écrire les limites sur la fiche.
+- Couleurs : fond crème, jamais de grand aplat blanc ou gris ; actions en terre cuite ; les 8 couleurs viennent des piliers.
 - Contraste : texte sur fond teinté en `--p-ink`, aplats et coches en `--p-solid`. Texte courant 16 px, jamais moins de 14 px.
