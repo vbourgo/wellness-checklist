@@ -1,44 +1,22 @@
-/* Grove — global ground. Everything else is inline styles on the token vars. */
+/* Global ground. Everything else is inline styles on the token vars. */
 
-/* Self-hosted so the app renders identically offline and asks nothing of a
-   third party. Caprasimo 400 (display only), Figtree variable 400–700. */
+/* Apple devices use their own system font. Everyone else gets Onest,
+   self-hosted so the app asks nothing of a third party. Onest is variable, 100 to 900 (SIL Open Font License). */
 @font-face {
-  font-family: 'Caprasimo';
+  font-family: 'Onest';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/caprasimo-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  src: url('/fonts/onest-latin-ext.woff2') format('woff2');
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7, U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1E04-1E05, U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8, U+20BA, U+20BC-20BD, U+A78B-A78C;
 }
 @font-face {
-  font-family: 'Caprasimo';
+  font-family: 'Onest';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('/fonts/caprasimo-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
-    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
-    U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'Figtree';
-  font-style: normal;
-  font-weight: 300 900;
-  font-display: swap;
-  src: url('/fonts/figtree-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Figtree';
-  font-style: normal;
-  font-weight: 300 900;
-  font-display: swap;
-  src: url('/fonts/figtree-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
-    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
-    U+2C60-2C7F, U+A720-A7FF;
+  src: url('/fonts/onest-latin.woff2') format('woff2');
+  unicode-range: U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 
 *,
@@ -48,49 +26,88 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: #e8d9bd;
-  color: #201e1d;
-  font-family: 'Figtree', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.55;
+  background: #fff6e9;
+  color: #2b1a12;
+  font-family: -apple-system, BlinkMacSystemFont, 'Onest', system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
   text-wrap: pretty;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--color-accent-700);
-}
-a:hover {
-  color: var(--color-accent-800);
+  color: var(--accent-ink);
 }
 
 button {
   font-family: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
-:focus {
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* A focused heading only marks where a new screen starts. */
+[tabindex='-1']:focus {
   outline: none;
 }
+
 :focus-visible {
-  outline: 2px solid var(--color-accent-700);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
-::selection {
-  background: #ccdbb2;
+/* Hover, press and blur cannot be written inline. */
+.press {
+  transition: transform 200ms ease, filter 200ms ease, opacity 200ms ease;
+}
+.press:active {
+  transform: scale(0.98);
+}
+.row {
+  transition: background 160ms ease;
+}
+.bar {
+  background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+.track {
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.enter {
+  animation: enter 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: var(--ground);
+  }
+  .press:hover {
+    filter: brightness(0.97);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   * {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

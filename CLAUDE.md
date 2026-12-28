@@ -1,30 +1,32 @@
 # CLAUDE.md — Wellness Checklist
 
-Application React + Vite (tinywell) : une landing marketing et l'app quotidienne
-« Grove ». Pas de backend, pas de routeur, pas de framework CSS — styles inline
+Application React + Vite (tinywell) : un site de présentation et l'app, entièrement
+gratuite. Pas de backend, pas de routeur, pas de framework CSS : styles inline
 sur des variables CSS issues de `src/theme.js`.
 
 ## Structure
 
 ```
 src/
-  App.jsx            racine : thème, langue, routes par hash
-  theme.js           tokens Grove (sauge sur sable) → variables CSS
-  index.css          fond global + @font-face auto-hébergés
-  data/program.js    8 semaines × 4 habitudes (en + fr), sources et DOI
-  data/copy.js       tous les textes d'interface (en/fr)
-  data/pages.js      contenu Tarifs / Blog / FAQ (en + fr)
-  lib/store.js       état + persistance localStorage (clé `tinywell.grove.v1`)
+  App.jsx            racine : thème, langue, routes par hash, position de défilement
+  config.js          SUPPORT_URL (lien de don ; vide = aucun lien affiché)
+  theme.js           tokens chauds (crème, terre cuite) → variables CSS, et les 8 couleurs de piliers (`pillarVars`)
+  index.css          fond global, police, survols et animations
+  data/program.js    8 piliers × 4 habitudes (en + fr), sources et liens
+  data/copy.js       textes d'interface (en/fr) + questions affichées sur les fiches
+  data/pages.js      contenu Blog / FAQ (en + fr)
+  lib/store.js       état + localStorage (clé `tinywell.v2`, reprise de `tinywell.grove.v1`)
   lib/useMedia.js    media queries
-  screens/           Landing, Pricing, Blog, Faq, SiteChrome (nav + footer), webUi
-  app/               TinyApp (shell), Today, Weeks, Coach, Account, Sheets
-  components/Icons.jsx  glyphes Lucide inlinés
-public/fonts/        Caprasimo + Figtree (woff2)
+  screens/           Landing, PillarCarousel, Blog, Faq, SiteChrome (nav + footer), webUi
+  app/               TinyApp (coquille), Programme, Pillar, HabitRow, HabitDetail, BreathTimer, Settings, ui
+  components/        Icons (glyphes Lucide inlinés), PillarArt (8 illustrations SVG), Sunrise (haut de l'accueil)
+public/fonts/        Onest (woff2, licence OFL), hors appareils Apple
 ```
 
-Routes (pas de routeur, juste le hash) : `` (landing), `#/pricing`, `#/blog`,
-`#/faq`, `#/app`. Les ancres de la landing (`#program`, `#science`, `#join`)
-restent des ancres : `navigate('', 'program')` revient à l'accueil puis scrolle.
+Routes (juste le hash) : `` (accueil), `#/blog`, `#/faq`, `#/app/<programme|reglages>`,
+puis un numéro de pilier ou un id d'habitude : `#/app/programme/3`, `#/app/programme/w2h2`.
+Les anciennes adresses (`list`, `tiers`, `settings`) sont redirigées. Une route inconnue
+renvoie à l'accueil. `navigate('', 'program')` revient à l'accueil puis scrolle.
 
 ## Commandes
 
@@ -38,11 +40,17 @@ npm run preview
 ## Conventions
 
 - Seul dépôt **public** du compte GitHub (vbourgo) : ne rien y committer de personnel ou de sensible.
-- Garder le projet volontairement simple — pas de dépendances supplémentaires sans demander
+- Garder le projet volontairement simple : pas de dépendances supplémentaires sans demander
   (les icônes Lucide sont inlinées plutôt qu'installées).
-- Trois mécaniques à ne pas casser : l'app ouvre sur **Today**, les huit cercles
-  **ne font que se remplir** (jamais de série perdue), et le bilan du soir est le
-  point de retour. Les semaines verrouillées restent **lisibles** : seul
-  l'enregistrement est payant.
-- Contraste : un texte courant sur un aplat d'accent utilise le palier **700**
-  comme fond, jamais la couleur de base.
+- Règles du produit :
+  - **aucun calendrier** : ni jour, ni semaine, ni série, ni rappel ;
+  - **tout est ouvert** : aucun pilier n'est verrouillé, rien n'est payant ;
+  - une coche est **définitive** (« adoptée ») jusqu'à ce qu'on la décoche ;
+  - quatre coches valident un pilier ;
+  - **pas de liste personnelle** : on part toujours du programme ;
+  - les piliers sont de même importance : ne pas afficher leur numéro ni suggérer un ordre.
+- Les ids `w3h2` signifient pilier 3, habitude 2. Ne pas les renommer : la progression enregistrée s'en sert.
+- Ne promettre que ce que l'app fait : pas de faux avis ni de formulaire qui n'envoie rien.
+- Sources : ne pas faire dire à une étude plus qu'elle ne dit ; écrire les limites sur la fiche.
+- Couleurs : fond crème, jamais de grand aplat blanc ou gris ; actions en terre cuite ; les 8 couleurs viennent des piliers.
+- Contraste : texte sur fond teinté en `--p-ink`, aplats et coches en `--p-solid`. Texte courant 16 px, jamais moins de 14 px.

@@ -1,286 +1,114 @@
-import { useEffect, useRef, useState } from 'react';
-import Today from './Today.jsx';
-import Weeks from './Weeks.jsx';
-import Coach from './Coach.jsx';
-import Account from './Account.jsx';
-import {
-  BreathSheet,
-  EveningSheet,
-  PaywallSheet,
-  ScienceSheet,
-  Sheet,
-  WeekSheet,
-} from './Sheets.jsx';
+import { useEffect, useRef } from 'react';
+import { habitById } from '../data/program.js';
+import { useIsDesktop, useIsPhone } from '../lib/useMedia.js';
+import { ChevronRight } from '../components/Icons.jsx';
+import { pillarVars } from '../theme.js';
+import Pillar from './Pillar.jsx';
+import Programme from './Programme.jsx';
+import Settings from './Settings.jsx';
+import { LangSwitch, Link } from './ui.jsx';
 
-const PHASES = [
-  ['in', 4],
-  ['hold', 7],
-  ['out', 8],
-];
+const TABS = ['programme', 'reglages'];
 
-export default function TinyApp({ store, t, lang, setLang, mode = 'embedded', onExit }) {
-  const [tab, setTab] = useState('today');
-  const [sheet, setSheet] = useState(null); // {type, habit, weekN}
-  const [breath, setBreath] = useState(null);
-  const [grat, setGrat] = useState(store.eveningToday || ['', '', '']);
-  const [messages, setMessages] = useState([{ role: 'coach', text: t.coach.welcome }]);
-  const timer = useRef(null);
-  const reply = useRef(null);
+// `path` is what follows #/app in the address: a tab, then a pillar number or a
+// habit id. Everything on screen follows from it, so the back button works.
+export default function TinyApp({ store, t, lang, setLang, path, go }) {
+  const desktop = useIsDesktop();
+  const phone = useIsPhone();
+  const tab = TABS.includes(path[0]) ? path[0] : TABS[0];
+  const opened = tab === 'programme' ? habitById(lang, path[1]) : null;
+  const pillar = tab === 'programme' ? opened?.pillar || store.program[path[1] - 1] : null;
 
-  useEffect(
-    () => () => {
-      clearInterval(timer.current);
-      clearTimeout(reply.current);
-    },
-    []
-  );
-
-  // The coach greeting follows the language, as long as nothing has been asked.
+  // Move focus to the new screen's title, for keyboards and screen readers.
+  const place = `${tab}/${pillar?.n || ''}/${opened?.habit.id || ''}`;
+  const last = useRef(place);
   useEffect(() => {
-    setMessages((m) => (m.length === 1 ? [{ role: 'coach', text: t.coach.welcome }] : m));
-  }, [t]);
+    if (last.current === place) return;
+    last.current = place;
+    document.querySelector('[data-heading]')?.focus({ preventScroll: true });
+  }, [place]);
 
-  const closeSheet = () => {
-    clearInterval(timer.current);
-    setSheet(null);
-    setBreath(null);
-  };
-
-  const startBreath = () => {
-    clearInterval(timer.current);
-    let cycle = 1;
-    let pi = 0;
-    let left = PHASES[0][1];
-    setSheet({ type: 'breath' });
-    setBreath({ cycle, phase: 'in', left });
-    timer.current = setInterval(() => {
-      left -= 1;
-      if (left <= 0) {
-        pi += 1;
-        if (pi >= PHASES.length) {
-          pi = 0;
-          cycle += 1;
-        }
-        if (cycle > 4) {
-          clearInterval(timer.current);
-          store.markDone('w2h2');
-          setSheet(null);
-          setBreath(null);
-          return;
-        }
-        left = PHASES[pi][1];
-      }
-      setBreath({ cycle, phase: PHASES[pi][0], left });
-    }, 1000);
-  };
-
-  const openWeek = (n) => setSheet({ type: 'week', weekN: n });
-  const openScience = (habit) => setSheet({ type: 'sci', habit });
-
-  const toggleInWeek = (weekN, id) => {
-    if (store.isLockedWeek(weekN)) setSheet({ type: 'paywall' });
-    else store.toggle(id);
-  };
-
-  const ask = (p) => {
-    if (!store.isPro) {
-      setSheet({ type: 'paywall' });
-      return;
-    }
-    setMessages((m) => [...m, { role: 'you', text: p.q }]);
-    clearTimeout(reply.current);
-    reply.current = setTimeout(
-      () => setMessages((m) => [...m, { role: 'coach', text: p.a }]),
-      550
-    );
-  };
-
-  const openSheet = (type) => {
-    if (type === 'evening') setGrat(store.eveningToday || ['', '', '']);
-    setSheet({ type });
-  };
-
-  const fullscreen = mode === 'fullscreen';
-  const frameRadius = fullscreen ? 0 : 44;
-  const openWeekData = sheet?.weekN ? store.program[sheet.weekN - 1] : null;
-  const weekLocked = sheet?.weekN ? store.isLockedWeek(sheet.weekN) : false;
-
-  return (
-    <div
-      style={{
-        width: fullscreen ? '100%' : 390,
-        height: fullscreen ? '100%' : 844,
-        maxWidth: '100%',
-        background: 'var(--color-bg)',
-        borderRadius: frameRadius,
-        boxShadow: fullscreen ? 'none' : 'var(--shadow-lg)',
-        overflow: 'hidden',
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        color: 'var(--color-text)',
-        fontFamily: 'var(--font-body)',
-      }}
-    >
-      <div
-        style={{
-          flex: 'none',
-          padding: '16px 26px 8px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-        }}
-      >
-        <button
-          type="button"
-          onClick={onExit}
-          title={t.back}
-          style={{
-            fontFamily: 'var(--font-heading)',
-            fontWeight: 400,
-            fontSize: 22,
-            background: 'transparent',
-            border: 'none',
-            padding: 0,
-            color: 'var(--color-text)',
-            cursor: onExit ? 'pointer' : 'default',
-          }}
-        >
-          tinywell
-        </button>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-neutral-600)' }}>
-            {t.day(store.dayNumber)}
-          </span>
-          <button
-            type="button"
-            onClick={() => setTab('you')}
-            aria-label={t.tabs.you}
+  const tabs = (
+    <nav aria-label={t.nav} style={{ display: 'flex', gap: 4, justifyContent: 'center' }}>
+      {TABS.map((id) => {
+        const active = tab === id;
+        return (
+          <Link
+            key={id}
+            to={`app/${id}`}
+            go={go}
+            aria-current={active ? 'page' : undefined}
             style={{
-              width: 36,
-              height: 36,
+              flex: phone ? 1 : 'none',
+              minHeight: 44,
+              padding: '0 18px',
+              display: 'grid',
+              placeItems: 'center',
               borderRadius: 999,
-              background: 'var(--color-accent-2-700)',
-              color: 'var(--color-neutral-100)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 14,
-              fontWeight: 700,
-              border: 'none',
-              cursor: 'pointer',
-              fontFamily: 'inherit',
+              fontWeight: 600,
+              fontSize: 16,
+              textDecoration: 'none',
+              background: active ? 'var(--fill)' : 'transparent',
+              color: active ? 'var(--text)' : 'var(--muted)',
             }}
           >
-            {t.you.name.slice(0, 1)}
-          </button>
+            {t.tabs[id]}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
+  const crumbs = pillar && [
+    [t.tabs.programme, 'app/programme'],
+    [pillar.title, `app/programme/${pillar.n}`],
+    ...(opened ? [[opened.habit.title, '']] : []),
+  ];
+
+  return (
+    <div style={{ minHeight: '100dvh', background: 'var(--ground)', paddingBottom: phone ? 'calc(76px + env(safe-area-inset-bottom))' : 0, ...(pillar ? pillarVars(pillar.n) : {}) }}>
+      <header className="bar" style={{ position: 'sticky', top: 0, zIndex: 2, borderBottom: '1px solid var(--line)' }}>
+        <div style={{ maxWidth: 1240, margin: '0 auto', padding: '8px clamp(18px, 3vw, 32px)', display: 'grid', gridTemplateColumns: phone ? '1fr auto' : '1fr auto 1fr', alignItems: 'center' }}>
+          <Link to="" go={go} title={t.back} aria-label={`tinywell, ${t.back}`} style={{ justifySelf: 'start', padding: '8px 0', fontSize: 22, fontWeight: 700, letterSpacing: '-0.035em', color: 'inherit', textDecoration: 'none' }}>
+            tinywell
+          </Link>
+          {!phone && tabs}
+          <div style={{ justifySelf: 'end' }}>
+            <LangSwitch lang={lang} setLang={setLang} label={t.language} />
+          </div>
         </div>
-      </div>
+      </header>
 
-      <div style={{ flex: 1, overflowY: 'auto', overflowX: 'hidden' }}>
-        {tab === 'today' && (
-          <Today
-            store={store}
-            t={t}
-            lang={lang}
-            openSheet={openSheet}
-            openScience={openScience}
-            startBreath={startBreath}
-          />
+      <main style={{ maxWidth: 1240, margin: '0 auto', padding: `${crumbs ? 10 : 36}px clamp(18px, 3vw, 32px) 64px` }}>
+        {crumbs && (
+          <nav aria-label={t.habit.breadcrumb} style={{ display: 'flex', alignItems: 'center', gap: 6, minHeight: 44, marginBottom: 8, fontSize: 16 }}>
+            {crumbs.map(([label, to], i) => {
+              const current = i === crumbs.length - 1;
+              const style = { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0, flex: i ? `0 ${current ? 5 : 1} auto` : 'none', padding: '10px 0' };
+              return [
+                i > 0 && <ChevronRight key={`c${i}`} size={13} color="var(--muted)" />,
+                current ? (
+                  <span key={label} aria-current="page" style={{ ...style, color: 'var(--muted)' }}>
+                    {label}
+                  </span>
+                ) : (
+                  <Link key={label} to={to} go={go} style={{ ...style, color: 'var(--accent-ink)', textDecoration: 'none', fontWeight: 500 }}>
+                    {label}
+                  </Link>
+                ),
+              ];
+            })}
+          </nav>
         )}
-        {tab === 'weeks' && <Weeks store={store} t={t} openWeek={openWeek} />}
-        {tab === 'coach' && (
-          <Coach store={store} t={t} lang={lang} messages={messages} ask={ask} />
-        )}
-        {tab === 'you' && (
-          <Account store={store} t={t} lang={lang} setLang={setLang} openSheet={openSheet} />
-        )}
-      </div>
+        {tab === 'reglages' && <Settings store={store} t={t} lang={lang} setLang={setLang} />}
+        {pillar && <Pillar key={pillar.n} store={store} t={t} lang={lang} go={go} pillar={pillar} habit={opened?.habit} desktop={desktop} />}
+        {tab === 'programme' && !pillar && <Programme store={store} t={t} go={go} />}
+      </main>
 
-      <div
-        style={{
-          flex: 'none',
-          display: 'flex',
-          padding: fullscreen ? '12px 14px max(26px, env(safe-area-inset-bottom))' : '12px 14px 26px',
-          gap: 4,
-          background: 'var(--color-bg)',
-        }}
-      >
-        {['today', 'weeks', 'coach', 'you'].map((id) => {
-          const active = tab === id;
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setTab(id)}
-              style={{
-                flex: 1,
-                textAlign: 'center',
-                padding: '10px 0',
-                border: 'none',
-                borderRadius: 999,
-                fontSize: 13,
-                fontWeight: active ? 700 : 600,
-                fontFamily: 'inherit',
-                cursor: 'pointer',
-                background: active ? 'var(--color-neutral-100)' : 'transparent',
-                color: active ? 'var(--color-accent-700)' : 'var(--color-neutral-600)',
-                boxShadow: active ? 'var(--shadow-sm)' : 'none',
-                transition: 'background 160ms ease, color 160ms ease',
-              }}
-            >
-              {t.tabs[id]}
-            </button>
-          );
-        })}
-      </div>
-
-      {sheet && (
-        <Sheet onClose={closeSheet} frameRadius={frameRadius}>
-          {sheet.type === 'breath' && <BreathSheet t={t} breath={breath} onClose={closeSheet} />}
-          {sheet.type === 'evening' && (
-            <EveningSheet
-              t={t}
-              grat={grat}
-              setGrat={setGrat}
-              onSave={() => {
-                store.saveEvening(grat);
-                setSheet(null);
-              }}
-              onClose={closeSheet}
-            />
-          )}
-          {sheet.type === 'sci' && (
-            <ScienceSheet t={t} habit={sheet.habit} onClose={closeSheet} />
-          )}
-          {sheet.type === 'week' && (
-            <WeekSheet
-              t={t}
-              week={openWeekData}
-              locked={weekLocked}
-              isDone={(id) => store.everDone.has(id)}
-              onToggle={(id) => toggleInWeek(sheet.weekN, id)}
-              onScience={openScience}
-              onPaywall={() => setSheet({ type: 'paywall' })}
-              onClose={closeSheet}
-            />
-          )}
-          {sheet.type === 'paywall' && (
-            <PaywallSheet
-              t={t}
-              isPro={store.isPro}
-              onGoPro={() => {
-                store.setPlan('pro');
-                setSheet(null);
-              }}
-              onGoFree={() => {
-                store.setPlan('free');
-                setSheet(null);
-              }}
-              onClose={closeSheet}
-            />
-          )}
-        </Sheet>
+      {phone && (
+        <div className="bar" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 2, borderTop: '1px solid var(--line)', padding: '8px 18px max(10px, env(safe-area-inset-bottom))' }}>
+          {tabs}
+        </div>
       )}
     </div>
   );

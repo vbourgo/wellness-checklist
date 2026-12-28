@@ -18,4 +18,4 @@ export function useMedia(query) {
 }
 
 export const useIsPhone = () => useMedia('(max-width: 900px)');
-export const useIsNarrow = () => useMedia('(max-width: 480px)');
+export const useIsDesktop = () => useMedia('(min-width: 1024px)');
