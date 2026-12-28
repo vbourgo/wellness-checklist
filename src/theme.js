@@ -31,6 +31,16 @@ const HUES = [
   { tint: '#dcf3ee', mid: '#7fd0bf', solid: '#007c6b', ink: '#00594d' }, // teal
 ];
 
+// The sleep module: the end of the day, as warm as the rest. White-ish text only.
+export const duskVars = {
+  '--p-tint': '#ffe3c4',
+  '--p-mid': '#f2994f',
+  '--p-solid': '#5b2740',
+  '--p-ink': '#6d2b45',
+  '--dusk-text': '#fff6e9',
+  '--dusk-soft': '#f3d3bf',
+};
+
 // Spread on any element: everything inside picks up the pillar's hue.
 export const pillarVars = (n) => {
   const h = HUES[n - 1];

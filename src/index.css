@@ -68,6 +68,12 @@ h3 {
 }
 
 /* Hover, press and blur cannot be written inline. */
+/* Terracotta would vanish on the dark evening cards. */
+.dusk:focus-visible,
+.dusk :focus-visible {
+  outline-color: #ffc65c;
+}
+
 .press {
   transition: transform 200ms ease, filter 200ms ease, opacity 200ms ease;
 }

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { programFor } from '../data/program.js';
+import { cleanAnswers } from './sleep.js';
 
 const KEY = 'tinywell.v2';
 const OLD_KEY = 'tinywell.grove.v1';
@@ -15,7 +16,7 @@ const known = (ids) => {
 const browserLang = () =>
   typeof navigator !== 'undefined' && /^fr\b/i.test(navigator.language || '') ? 'fr' : 'en';
 
-const blank = (lang = browserLang()) => ({ v: 2, lang, adopted: [] });
+const blank = (lang = browserLang()) => ({ v: 2, lang, adopted: [], sleep: {} });
 
 // Reading `localStorage` itself throws in a sandboxed frame or with cookies
 // blocked, so every access goes through here and the app carries on without it.
@@ -43,6 +44,7 @@ function migrate(old) {
     v: 2,
     lang: old.lang === 'fr' ? 'fr' : 'en',
     adopted: known(Object.values(old.done || {}).flat()),
+    sleep: {},
   };
 }
 
@@ -53,6 +55,7 @@ function load() {
       v: 2,
       lang: saved.lang === 'fr' ? 'fr' : 'en',
       adopted: known(saved.adopted),
+      sleep: cleanAnswers(saved.sleep),
     };
   }
   const old = read(OLD_KEY);
@@ -69,7 +72,7 @@ function persist(state) {
 
 export function useStore() {
   const [state, setState] = useState(load);
-  const { lang, adopted } = state;
+  const { lang, adopted, sleep } = state;
 
   useEffect(() => persist(state), [state]);
 
@@ -88,6 +91,11 @@ export function useStore() {
     []
   );
 
+  const setSleep = useCallback(
+    (id, value) => setState((s) => ({ ...s, sleep: cleanAnswers({ ...s.sleep, [id]: value }) })),
+    []
+  );
+
   const resetAll = useCallback(() => setState((s) => blank(s.lang)), []);
 
   const isAdopted = (id) => adopted.includes(id);
@@ -101,6 +109,8 @@ export function useStore() {
     adopted,
     isAdopted,
     toggleAdopted,
+    sleep,
+    setSleep,
     pillarCount,
     isPillarDone,
     pillarsDone: program.filter((pillar) => isPillarDone(pillar.n)).length,
