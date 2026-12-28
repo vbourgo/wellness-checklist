@@ -1,8 +1,9 @@
 import PillarArt from '../components/PillarArt.jsx';
 import { pillarVars } from '../theme.js';
+import { SleepCard } from './Sleep.jsx';
 import { Link, PillarRing, largeTitle, muted, plainList } from './ui.jsx';
 
-export default function Programme({ store, t, go }) {
+export default function Programme({ store, t, lang, go }) {
   return (
     <>
       <h1 tabIndex={-1} data-heading style={largeTitle}>
@@ -11,6 +12,7 @@ export default function Programme({ store, t, go }) {
       <p style={{ ...muted, margin: '10px 0 28px', maxWidth: '60ch' }}>
         {t.pillarsDone(store.pillarsDone)} {t.hint}
       </p>
+      <SleepCard store={store} lang={lang} go={go} />
       <ul style={{ ...plainList, display: 'grid', gap: 'clamp(12px, 1.6vw, 20px)', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 250px), 1fr))' }}>
         {store.program.map((pillar) => {
           const count = store.pillarCount(pillar.n);
